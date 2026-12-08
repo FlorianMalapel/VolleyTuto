@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Suivi de l'équipe</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE carnet du coach · IDEA l'ardoise du vestiaire, version suivi · PICTURE une bande de cases par joueur : jusqu'où il est allé
+   COLOUR ardoise, craie, jaune pour ce qui est fini · TYPE Caveat titres, Inter texte · LAYOUT résumé, cartes joueurs, fil d'activité, pages */
+:root{color-scheme:dark;--bg:#1c2423;--ink:#eeefe8;--mut:#a9b2ae;--soft:#26302f;--line:#3e4a48;--ball:#ffe600;
+ --hand:Caveat,"Bradley Hand","Comic Sans MS",cursive;--hand2:"Patrick Hand","Bradley Hand","Comic Sans MS",cursive;--sans:-apple-system,BlinkMacSystemFont,Inter,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+h1,h2{font-family:var(--hand);font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,56px)}h2{font-size:36px;margin:40px 0 14px}
+.mut{color:var(--mut)}a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.btn{font-family:var(--hand2);font-size:18px;background:var(--ink);color:var(--bg);border:0;border-radius:12px;min-height:44px;padding:0 18px;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+.key[hidden],.msg[hidden]{display:none}
+.key{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.key input{font:16px var(--sans);min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--soft);color:var(--ink);width:min(100%,280px)}
+.sum{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 6px}
+.sum div{border:2px solid var(--line);border-radius:14px;padding:10px 16px}
+.sum b{font-family:var(--hand);font-size:34px;line-height:1;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.card h3{font-family:var(--hand);font-size:32px;margin:0;line-height:1}
+.card .po{font-family:var(--hand2);color:var(--mut);font-size:17px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.kpi span{display:block;font-size:13px;color:var(--mut)}.kpi b{font-size:22px;white-space:nowrap}
+.strip{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;margin:8px 0 4px}
+.strip i{height:16px;border-radius:4px;background:#323d3b}
+.strip i.v{background:var(--ink);opacity:.75}.strip i.f{background:var(--ball);opacity:1}
+.far{font-size:14px;color:var(--mut);margin:6px 0 0}.far b{color:var(--ink);font-weight:600}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mut)}
+.leg i{display:inline-block;width:14px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.feed li{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.feed time{color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,200px) 1fr 52px;gap:12px;align-items:center}
+.bar{height:12px;border-radius:6px;background:var(--ink);opacity:.8}
+.row .n{text-align:right;font-variant-numeric:tabular-nums}
+.msg{border:2px dashed var(--line);border-radius:14px;padding:16px;margin-top:20px}
+@media (max-width:600px){.feed li{grid-template-columns:1fr;gap:0}.row{grid-template-columns:minmax(0,1fr) 40px}.row .bar{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Suivi de l'équipe</h1>
+  <p class="mut" id="sub">Chargement…</p>
+  <form class="key" id="keyForm" hidden>
+    <label for="k">Clé de lecture</label>
+    <input id="k" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Afficher</button>
+    <span class="mut" id="keyMsg"></span>
+  </form>
+  <div class="msg" id="msg" hidden></div>
+  <section id="out" hidden>
+    <div class="sum" id="sum"></div>
+    <h2>Joueurs</h2>
+    <div class="leg"><span><i style="background:#323d3b"></i>page pas encore ouverte</span><span><i style="background:var(--ink);opacity:.75"></i>page ouverte</span><span><i style="background:var(--ball)"></i>toutes les étapes vues</span></div>
+    <div class="grid" id="players" style="margin-top:14px"></div>
+    <p class="mut" id="absent" style="margin-top:16px"></p>
+    <h2>Dernières activités</h2>
+    <ul class="feed" id="feed"></ul>
+    <h2>Pages les plus vues</h2>
+    <div class="rows" id="pages"></div>
+    <p class="mut" style="margin-top:32px;font-size:14px">Données lues en direct dans ta feuille Google. Le temps de lecture compte 2 min par tranche de 2 min où la page est ouverte et utilisée. Un joueur n'apparaît qu'après avoir choisi son prénom sur la page.</p>
+    <p style="margin-top:16px"><button class="btn ghost" type="button" id="reload">Actualiser</button> <button class="btn ghost" type="button" id="forget">Oublier la clé sur cet appareil</button></p>
+  </section>
+</main>
+<script>
+{
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const store={get(){try{return localStorage.getItem('v62c-statkey')||''}catch(e){return ''}},set(v){try{localStorage.setItem('v62c-statkey',v)}catch(e){}},del(){try{localStorage.removeItem('v62c-statkey')}catch(e){}}};
+const when=d=>d.toLocaleString('fr-FR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+let URL_='',roster=[],slides=[],anims=[],titles={};
+
+function fail(t){$('sub').textContent='';const m=$('msg');m.hidden=false;m.innerHTML=t;}
+function askKey(note){$('keyForm').hidden=false;$('out').hidden=true;$('keyMsg').textContent=note||'';$('k').focus();}
+
+async function init(){
+  let src;
+  try{src=await (await fetch('index.html',{cache:'no-store'})).text();}
+  catch(e){return fail("Impossible de lire <b>index.html</b> : ouvre cette page depuis le site en ligne, pas depuis ton ordinateur.");}
+  URL_=(src.match(/window\.STATS_URL='([^']*)'/)||[])[1]||'';
+  if(!URL_)return fail("Les statistiques ne sont pas encore branchées : colle l'adresse de ton application Apps Script en haut de <b>index.html</b> (<code>window.STATS_URL='…'</code>), puis redépose le fichier.");
+  roster=JSON.parse(src.match(/const DEF_ROSTER=(\[.*?\]\]);/)[1].replace(/'/g,'"'));
+  slides=[...src.matchAll(/<section class="slide" id="([^"]+)" data-title="([^"]+)"([^>]*)>/g)]
+    .filter(m=>!/\bhidden\b/.test(m[3])).map(m=>({id:m[1],t:m[2],anim:/data-anim/.test(m[3])}));
+  anims=slides.filter(s=>s.anim);slides.forEach(s=>titles[s.id]=s.t);
+  $('sub').textContent='Lecture de ta feuille Google…';
+  const k=store.get();if(k)load(k);else{$('sub').textContent='';askKey();}
+}
+
+async function load(key){
+  $('sub').textContent='Lecture de ta feuille Google…';
+  let data;
+  try{data=await (await fetch(URL_+'?k='+encodeURIComponent(key),{cache:'no-store'})).json();}
+  catch(e){$('sub').textContent='';return askKey("La feuille ne répond pas. Vérifie l'adresse et le déploiement (accès : Tout le monde).");}
+  if(data.error==='key'){store.del();$('sub').textContent='';return askKey('Clé incorrecte.');}
+  store.set(key);$('keyForm').hidden=true;$('keyMsg').textContent='';render(data.rows||[]);
+}
+
+function render(raw){
+  const rows=raw.map(r=>({d:new Date(r[0]),t:r[1],n:String(r[2]||''),p:String(r[3]||''),x:r[4]})).filter(r=>!isNaN(r.d));
+  const P=roster.map(([n,p])=>{const h=rows.filter(r=>r.n===n);if(!h.length)return {n,p,came:false};
+    const vu=new Set(h.filter(r=>r.t==='vu').map(r=>r.p)),fin=new Set(h.filter(r=>r.t==='fini').map(r=>r.p));
+    const idx=slides.map(s=>vu.has(s.id)),last=idx.lastIndexOf(true);
+    const visits=h.filter(r=>r.t==='visite'||r.t==='joueur').length,min=h.filter(r=>r.t==='temps').length*2;
+    const lastD=new Date(Math.max(...h.map(r=>+r.d)));
+    return {n,p,came:true,vu:idx,fin,last,nb:vu.size,visits,min,lastD,score:vu.size*10+fin.size*15+min};});
+  const came=P.filter(x=>x.came).sort((a,b)=>b.score-a.score),absent=P.filter(x=>!x.came);
+
+  $('sub').innerHTML=`Mis à jour : ${esc(when(new Date()))} · ${rows.length} ligne${rows.length>1?'s':''} dans ta feuille`;
+  $('sum').innerHTML=`<div><b>${came.length}/${roster.length}</b>joueurs venus</div>
+   <div><b>${came.reduce((a,x)=>a+x.min,0)} min</b>de lecture au total</div>
+   <div><b>${came.filter(x=>anims.length&&anims.every(s=>x.fin.has(s.id))).length}</b>ont tout vu, étape par étape</div>`;
+
+  $('players').innerHTML=came.map(x=>`<article class="card">
+    <h3>${esc(x.n)} <span class="po">${esc(x.p)}</span></h3>
+    <div class="kpi"><div><span>Visites</span><b>${x.visits}</b></div><div><span>Lecture</span><b>≈ ${x.min} min</b></div><div><span>Pages</span><b>${x.nb}/${slides.length}</b></div></div>
+    <div class="strip" style="--n:${slides.length}" role="img" aria-label="Pages ouvertes par ${esc(x.n)}">${slides.map((s,k)=>`<i class="${x.fin.has(s.id)?'f':x.vu[k]?'v':''}" title="${esc(s.t)}${x.fin.has(s.id)?' · toutes les étapes vues':x.vu[k]?' · ouverte':''}"></i>`).join('')}</div>
+    <p class="far">Jusqu'où : <b>${x.last>=0?esc(slides[x.last].t):'—'}</b> · en entier : <b>${anims.filter(s=>x.fin.has(s.id)).length}/${anims.length}</b>${x.fin.size?' ('+anims.filter(s=>x.fin.has(s.id)).map(s=>esc(s.t.replace('Rotation ','rot. '))).join(', ')+')':''}</p>
+    <p class="far">Dernière visite : <b>${esc(when(x.lastD))}</b></p>
+  </article>`).join('')||'<p class="mut">Personne n\'a encore choisi son prénom sur la page.</p>';
+  $('absent').textContent=absent.length?'Pas encore venus (ou sans avoir choisi leur prénom) : '+absent.map(x=>x.n).join(', ')+'.':'';
+
+  const say=r=>{const t=esc(titles[r.p]||r.p);return r.t==='joueur'?'a choisi son prénom':r.t==='visite'?'est revenu sur la page':r.t==='vu'?'a ouvert '+t:r.t==='fini'?'a vu toutes les étapes · '+t:''};
+  const feed=rows.filter(r=>r.n&&r.t!=='temps').sort((a,b)=>b.d-a.d).slice(0,25);
+  $('feed').innerHTML=feed.map(r=>`<li><time>${esc(when(r.d))}</time><span><b>${esc(r.n)}</b> ${say(r)}</span></li>`).join('')||'<li class="mut">Rien pour l\'instant.</li>';
+
+  const pv={};rows.filter(r=>r.t==='page').forEach(r=>pv[r.p]=(pv[r.p]||0)+1);
+  const mx=Math.max(1,...Object.values(pv));
+  $('pages').innerHTML=slides.map(s=>({s,c:pv[s.id]||0})).sort((a,b)=>b.c-a.c).map(({s,c})=>`<div class="row"><span>${esc(s.t)}</span><div class="bar" style="width:${Math.max(2,c/mx*100)}%"></div><span class="n">${c}</span></div>`).join('');
+  $('out').hidden=false;
+}
+
+$('keyForm').addEventListener('submit',e=>{e.preventDefault();const v=$('k').value.trim();if(v)load(v);});
+$('reload').addEventListener('click',()=>load(store.get()));
+$('forget').addEventListener('click',()=>{store.del();askKey('Clé oubliée sur cet appareil.');});
+init().catch(e=>fail('Erreur pendant le chargement : '+esc(e.message)));
+}
+</script>
+</body>
+</html>

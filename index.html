@@ -8,15 +8,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
-/* ===== Statistiques (GoatCounter) =====
-   Colle ton code GoatCounter entre les guillemets : pour volley62.goatcounter.com, écris 'volley62'.
+/* ===== Statistiques (ta feuille Google) =====
+   Colle entre les guillemets l'adresse de ton application Apps Script (elle finit par /exec).
    Laisse vide pour ne rien compter. */
-window.GC_CODE='';
-window.goatcounter={no_onload:true};
-window.gcQ=[];
-window.gcHit=function(o){if(!window.GC_CODE)return;try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count(o);else window.gcQ.push(o);}catch(e){}};
-if(window.GC_CODE){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://'+window.GC_CODE+'.goatcounter.com/count');
- s.onload=function(){const q=window.gcQ;window.gcQ=[];q.forEach(window.gcHit);};document.head.appendChild(s);}
+window.STATS_URL='https://script.google.com/macros/s/AKfycbwtYdFWzihMoAdyQ0AnPY9v011YJ4dY3duV4nBQWrNAQnKzItbVZXE12QCaTyOldy4/exec';
+(function(){
+ const q=[];let timer=0;
+ function flush(){if(!q.length||!window.STATS_URL)return;const body=JSON.stringify({h:q.splice(0,50)});
+  try{fetch(window.STATS_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:body}).catch(function(){});}catch(e){}}
+ window.gcHit=function(o){if(!window.STATS_URL)return;const parts=String(o.path||'').split('/').filter(Boolean),t=parts[0];
+  q.push(t==='page'?{t:t,p:parts[1]||'',x:o.title||''}:{t:t,n:parts[1]||'',p:parts[2]||'',x:o.title||''});
+  clearTimeout(timer);if(q.length>=20)flush();else timer=setTimeout(flush,4000);};
+ addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush();});
+ addEventListener('pagehide',flush);
+})();
 </script>
 <style>
 .slide[hidden]{display:none!important}
@@ -783,6 +788,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('.zt');if(!b)retu
  anims.forEach(st=>{drawZones(st);st.svg.querySelector('.zn').classList.add('on');});});
 
 /* ---------- Diapos animées ---------- */
+/* ---------- Suivi de lecture (statistiques) ---------- */
+let seenSteps={};try{seenSteps=JSON.parse(localStorage.getItem('v62c-steps')||'{}');}catch(e){}
+function markStep(st,i){if(!window.STATS_URL||!team.follow||i<0)return;const who=nm(team.follow),k=who+'|'+st.sec.id,a=seenSteps[k]||(seenSteps[k]=[]);
+ if(a.includes(i))return;a.push(i);
+ if(a.length===st.steps.length)gcHit({path:'/fini/'+who+'/'+st.sec.id,title:who+' a vu toutes les étapes · '+st.sec.dataset.title});
+ try{localStorage.setItem('v62c-steps',JSON.stringify(seenSteps));}catch(e){}}
+let lastAct=Date.now();['pointerdown','keydown','wheel','touchstart','scroll'].forEach(t=>addEventListener(t,()=>{lastAct=Date.now();},{passive:true,capture:true}));
+setInterval(()=>{if(window.STATS_URL&&team.follow&&document.visibilityState==='visible'&&Date.now()-lastAct<120000)gcHit({path:'/temps/'+nm(team.follow),title:'2 min de lecture · '+nm(team.follow)});},120000);
+
 const anims=[];
 const LEGEND='<span><i class="lg-p"></i>passeur qui passe</span><span><i class="lg-po"></i>passeur qui attaque</span><span><i class="lg-r"></i>R4</span><span><i class="lg-c"></i>central</span><span><i class="lg-l"></i>libéro</span>';
 const ICON_PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l11 6-11 6z"/></svg>',ICON_PAUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>';
@@ -845,7 +859,7 @@ function dimming(st,c){const sd0=st.steps[st.i],fs=followState(c),act=typeof sd0
  for(const s of ON){let v='';if(s===fs)v='me';else if(act==='all'){if(fs)v='soft';}else if(!act.includes(s))v='dim';cls[s]=v;}
  st.svg.querySelectorAll('.pn').forEach(g=>{const v=cls[g.dataset.s];g.classList.toggle('me',v==='me');g.classList.toggle('dim',v==='dim');g.classList.toggle('soft',v==='soft');g.querySelector('.nm').classList.toggle('sm',!!fs&&v!=='me');});
  st.svg.querySelectorAll('.mvp').forEach(p=>{const v=cls[p.dataset.s];p.classList.toggle('dim',v==='dim');p.classList.toggle('soft',v==='soft');});}
-function show(st,i,animate){
+function show(st,i,animate){markStep(st,i);
  st.i=i;hidePop(st);const c=ctxOf(st.r),sd0=st.steps[i],k=sd0.k,f=frameFor(k,c);
  const from=sd0.from?frameFor(sd0.from,c):f,svg=st.svg;cancelAnimationFrame(st.raf);
  svg.querySelector('.zl').style.display=k==='base'?'block':'none';
@@ -999,8 +1013,8 @@ function setCur(i){
  if(s.id==='quiz'&&first)newQ();
  document.getElementById('tocN').textContent=`${i+1}/${slides.length}`;document.getElementById('tocT').textContent=s.dataset.title;
  try{history.replaceState(null,'','#'+s.id);}catch(e){}
- gcHit({path:location.pathname+'#'+s.id,title:s.dataset.title});
- if(team.follow)gcHit({path:'vu-'+nm(team.follow)+'-'+s.id,title:nm(team.follow)+' · '+s.dataset.title,event:true});
+ gcHit({path:'/page/'+s.id,title:s.dataset.title});
+ if(team.follow)gcHit({path:'/vu/'+nm(team.follow)+'/'+s.id,title:nm(team.follow)+' · '+s.dataset.title});
  updHint();}
 let sct=0;deck.addEventListener('scroll',()=>{clearTimeout(sct);sct=setTimeout(()=>setCur(Math.round(deck.scrollLeft/deck.clientWidth)),60);},{passive:true});
 addEventListener('resize',()=>{deck.scrollTo({left:cur*deck.clientWidth});updHint();});
@@ -1046,7 +1060,7 @@ whoDlg.addEventListener('click',e=>{
 document.getElementById('whoBtn').onclick=openWho;
 document.getElementById('ctaWho').onclick=openWho;
 whoDlg.addEventListener('close',()=>{try{localStorage.setItem('v62c-seen','1')}catch(e){}});
-function setFollow(r){team.follow=r;save();refreshAll();if(r)gcHit({path:'joueur-'+nm(r),title:'Prénom choisi : '+nm(r),event:true});const s=slides[cur];if(s.id==='quiz')newQ();}
+function setFollow(r){team.follow=r;save();refreshAll();if(r)gcHit({path:'/joueur/'+nm(r),title:'Prénom choisi : '+nm(r)});const s=slides[cur];if(s.id==='quiz')newQ();}
 
 /* Équipe */
 const teamDlg=document.getElementById('teamDlg');let slot='S1';
@@ -1085,9 +1099,9 @@ function refreshAll(){
 window.check62=()=>{const out=[];for(let r=1;r<=6;r++){const c=ctxOf(r);for(const s of ON){const iss=overlapIssues(c,s,RECEP[c.type][s],RECEP[c.type]);if(iss.length)out.push('R'+r+' '+s+' '+iss.join(' '));}}
  return out.length?out:'OK : les 6 placements de réception respectent les chevauchements';};
 
-if(window.GC_CODE)document.querySelectorAll('.gcn').forEach(e=>e.hidden=false);
+if(window.STATS_URL)document.querySelectorAll('.gcn').forEach(e=>e.hidden=false);
 refreshAll();
-if(team.follow)gcHit({path:'visite-'+nm(team.follow),title:'Visite de '+nm(team.follow),event:true});
+if(team.follow)gcHit({path:'/visite/'+nm(team.follow),title:'Visite de '+nm(team.follow)});
 const start=Math.max(0,slides.findIndex(s=>'#'+s.id===location.hash));
 requestAnimationFrame(()=>{deck.scrollTo({left:start*deck.clientWidth});setCur(start);if(!seen&&!team.follow)openWho();});
 addEventListener('hashchange',()=>{const i=slides.findIndex(s=>'#'+s.id===location.hash);if(i>=0&&i!==cur)goSlide(i,false);});
