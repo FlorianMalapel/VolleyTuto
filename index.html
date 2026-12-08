@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le 6-2 craie fluo</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* ===== Statistiques (GoatCounter) =====
+   Colle ton code GoatCounter entre les guillemets : pour volley62.goatcounter.com, écris 'volley62'.
+   Laisse vide pour ne rien compter. */
+window.GC_CODE='';
+window.goatcounter={no_onload:true};
+window.gcQ=[];
+window.gcHit=function(o){if(!window.GC_CODE)return;try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count(o);else window.gcQ.push(o);}catch(e){}};
+if(window.GC_CODE){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://'+window.GC_CODE+'.goatcounter.com/count');
+ s.onload=function(){const q=window.gcQ;window.gcQ=[];q.forEach(window.gcHit);};document.head.appendChild(s);}
+</script>
+<style>
+.slide[hidden]{display:none!important}
+/* VOICE  le coach au tableau : simple, direct, une idée par page
+   IDEA   l'ardoise du vestiaire, tracée à la craie, qui s'anime étape par étape
+   PICTURE le demi-terrain vu du dessus : pions à la craie, flèches qui se dessinent, ballon jaune
+   COLOUR ardoise #1c2423, craie #eeefe8, craies fluo saturées par poste ; seul ce qui compte (ton pion, le ballon, l'étape) brille en jaune
+   TYPE   Caveat (titres, schéma) + Patrick Hand (boutons, prénoms) + police système pour les paragraphes
+   LAYOUT paysage : terrain à gauche, étapes et consignes à droite ; téléphone : titre, terrain, barre d'étapes, consigne */
+:root{color-scheme:dark;--bg:#1c2423;--ink:#eeefe8;--mut:#a9b2ae;--soft:#26302f;--line:#3e4a48;--court:#1c2423;--cP:#3aa0ff;--cR:#ff6236;--cC:#b96bff;--cL:#2fe07a;--ball:#ffe600;--hl:rgba(255,230,0,.13);
+ --hand:Caveat,"Segoe Print","Bradley Hand","Chalkboard SE","Comic Sans MS",cursive;--hand2:"Patrick Hand","Segoe Print","Bradley Hand","Chalkboard SE","Comic Sans MS",cursive;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#1c2423}
+body{color:var(--ink);font:17px/1.5 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased;background:radial-gradient(1200px 700px at 20% 10%,rgba(255,255,255,.035),transparent 60%),radial-gradient(900px 600px at 85% 85%,rgba(255,255,255,.03),transparent 60%),#1c2423}
+h1,h2,h3{font-family:var(--hand);font-weight:700;line-height:1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+b{font-weight:600}
+:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.btn{font-family:var(--hand2);font-size:18px;background:transparent;border:2px solid var(--ink);border-radius:255px 16px 225px 16px/16px 225px 16px 255px;min-height:44px;padding:0 16px;white-space:nowrap;color:var(--ink)}
+.btn:hover{background:var(--hl)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<style>
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative}
+.sh{position:absolute;left:0;right:0;bottom:60px;z-index:4;height:84px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;background:linear-gradient(rgba(28,36,35,0),#1c2423 75%);pointer-events:none}
+.sh[hidden]{display:none}
+.sh .btn{pointer-events:auto;background:#1c2423;font-size:16px;min-height:40px}
+.top{display:flex;align-items:center;gap:10px;padding:8px max(16px,3vw);border-bottom:2px dashed var(--line)}
+.brand{font-family:var(--hand);font-weight:700;font-size:32px;margin-right:auto;white-space:nowrap;line-height:1}
+.brand span{font-family:var(--hand2);font-size:18px;color:var(--mut);font-weight:400}
+.who{max-width:52vw;overflow:hidden;text-overflow:ellipsis}
+.who em{font-style:normal;color:var(--mut)}
+.mod{display:inline-block;margin-left:6px;font-family:var(--sans);font-size:12px;color:var(--bg);background:var(--ball);border-radius:8px;padding:0 6px;line-height:1.6;vertical-align:middle}
+@media (max-width:560px){.mod{font-size:0;width:9px;height:9px;padding:0;border-radius:50%;margin-left:4px;vertical-align:top}.brand span,.who em{display:none}.top{gap:8px}.top .btn{padding:0 12px}}
+</style>
+<header class="top">
+  <div class="brand">6-2 <span>double passeur</span></div>
+  <button class="btn who" id="whoBtn" type="button"><em>Tu es :</em> <span id="whoName">…</span></button>
+  <button class="btn" id="teamBtn" type="button">Équipe</button>
+</header>
+
+<style>
+#deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding:clamp(16px,3.4vw,48px) max(16px,5vw)}
+.wrap{max-width:1240px;margin:0 auto}
+.slide h1{font-size:clamp(76px,11vw,140px)}
+.slide h2{font-size:clamp(42px,5.4vw,64px)}
+.lead{font-size:clamp(18px,1.9vw,22px);line-height:1.45;max-width:36em;margin:16px 0 0}
+.mut{color:var(--mut)}
+.card{border:2px solid var(--line);border-radius:18px 225px 18px 255px/255px 18px 225px 18px;padding:18px 22px}
+.card h3{font-size:30px;margin-bottom:8px}
+.card ul{margin:0;padding-left:1.1em;display:grid;gap:8px}
+.card p{margin:0}
+.court{display:block;width:100%;height:auto;overflow:visible;font-family:var(--hand2)}
+.court .ln,.court .ln2,.court .lnf{fill:none;stroke:var(--ink);stroke-width:.06;stroke-linecap:round;opacity:.7}
+.court .ln2{opacity:.3;stroke-width:.035}
+.court .lnf{opacity:.3;stroke-dasharray:.25 .2}
+.court .net{fill:none;stroke:var(--ink);stroke-width:.09;stroke-linecap:round}
+.court .net2{fill:none;stroke:var(--ink);stroke-width:.035;opacity:.5}
+.court .post{fill:none;stroke:var(--ink);stroke-width:.09;stroke-linecap:round}
+.court .side{fill:var(--mut);font-size:.4px;text-anchor:end}
+.court .zl text{fill:var(--mut);opacity:.32;font-family:var(--hand);font-size:.58px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+.court .k-p{--k:var(--cP)}.court .k-r{--k:var(--cR)}.court .k-c{--k:var(--cC)}.court .k-l{--k:var(--cL)}.court .k-g{--k:var(--mut)}
+.court .bgc{fill:var(--bg)}
+.court .fillc{fill:var(--k);fill-opacity:.2}
+.court .k-p:not(.out) .fillc{fill-opacity:.42}
+.court .out .fillc{fill:none}
+.court .dot{fill:none;stroke:var(--k);stroke-width:.085;stroke-linecap:round;stroke-linejoin:round}
+.court .ab{fill:var(--k);font-size:.42px;text-anchor:middle;dominant-baseline:central}
+.court .nm{fill:var(--ink);font-size:.3px;paint-order:stroke;stroke:var(--court);stroke-width:.12px;stroke-linejoin:round}
+.court .nm.sm{font-size:.25px;fill:var(--mut)}
+.court .ring{fill:none;stroke:var(--ball);stroke-width:.045;stroke-linecap:round;opacity:.85;display:none}
+.court .ringh{fill:none;stroke:var(--ball);stroke-width:.05;opacity:.16;display:none}
+.court .ringh.h2{display:none!important}
+.court .pn.me .ring,.court .pn.me .ringh{display:block}
+.court .pn>*{transition:opacity .3s}
+.court .pn.dim>:not(.bgc){opacity:.6}
+.court .pn.soft>:not(.bgc){opacity:.72}
+.court .mvp{fill:none;stroke-width:.042;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.court .mvp .al{stroke-dasharray:1;stroke-dashoffset:0}
+.court .mvp.dim{opacity:.16}
+.court .mvp.soft{opacity:.35}
+.court .s-p{stroke:var(--cP)}.court .s-r{stroke:var(--cR)}.court .s-c{stroke:var(--cC)}.court .s-l{stroke:var(--cL)}.court .s-k{stroke:var(--ink)}.court .s-y{stroke:var(--ball)}
+.court .bt{fill:none;stroke:var(--ball);stroke-width:.05;stroke-linecap:round;opacity:.55}
+.court .bt.old{stroke:var(--ink);stroke-width:.04;stroke-dasharray:.01 .14;opacity:.2}
+.court .bl{fill:var(--ball);stroke:rgba(255,230,0,.22);stroke-width:.08}
+.court .opx{fill:none;stroke:var(--mut);stroke-width:.1;stroke-linecap:round}
+.court .op text{fill:var(--mut);font-size:.42px;dominant-baseline:central;paint-order:stroke;stroke:var(--court);stroke-width:.12px}
+.court .note{fill:var(--ink);font-family:var(--hand);font-size:.66px;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:var(--court);stroke-width:.16px}
+.court .link{stroke:var(--cP);stroke-width:.06;stroke-dasharray:.25 .15;fill:none;stroke-linecap:round}
+.court .ghost{fill:none;stroke:var(--ball);stroke-width:.08;stroke-dasharray:.14 .1}
+.court .bdg{fill:var(--ball);stroke:var(--bg);stroke-width:.06}
+.court .out .dot{stroke-dasharray:.16 .11}
+.court .zn{opacity:0;transition:opacity .45s}.court .zn.on{opacity:1}
+.court .zp{fill:var(--k);fill-opacity:.06;stroke:var(--k);stroke-opacity:.4;stroke-width:.03;stroke-dasharray:.12 .1}
+.court .zp.mez{fill-opacity:.15;stroke:var(--ball);stroke-opacity:.7;stroke-width:.04}
+.court .tgt{fill:none;stroke:var(--cP);stroke-width:.05;stroke-dasharray:.08 .08;opacity:.8}
+.tri .court .side,.duo .court .side{font-size:.62px}
+@media (max-width:600px){.court .nm{font-size:.42px}.court .nm.sm{font-size:.36px}.court .side{font-size:.55px}.court .ab{font-size:.48px}}
+</style>
+<main id="deck">
+
+<!-- 1. Titre -->
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:100%}
+.how{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:12px;max-width:32em}
+.how li{display:grid;grid-template-columns:30px 1fr;gap:10px;color:var(--mut);font-size:16px}
+.how li b{color:var(--ink)}
+.how i{font-style:normal;width:30px;height:30px;border:2px solid var(--ink);border-radius:48% 52% 45% 55%/55% 45% 52% 48%;display:grid;place-items:center;font-family:var(--hand2);font-size:16px;color:var(--ink)}
+.intro .court{max-height:calc(100svh - 190px)}
+.intro .cta{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:820px){.intro{grid-template-columns:1fr}.intro .court{max-height:48svh}}
+</style>
+<section class="slide" id="intro" data-title="Le 6-2" data-desc="Le principe en une phrase">
+  <div class="wrap intro">
+    <div>
+      <h1>Le 6-2</h1>
+      <p class="lead">Deux passeurs, toujours opposés. Celui qui est derrière fait la passe, celui qui est devant attaque. Résultat : trois attaquants au filet dans les six rotations.</p>
+      <ol class="how">
+        <li><i>1</i><span><b>Dis qui tu es :</b> ton pion et tes consignes ressortent sur chaque schéma.</span></li>
+        <li><i>2</i><span><b>Parcours les six rotations</b>, étape par étape, de la réception à la défense.</span></li>
+        <li><i>3</i><span><b>Rejoue la situation de jeu</b> pour voir un échange complet.</span></li>
+      </ol>
+      <div class="cta"><button class="btn dark" type="button" id="ctaWho">Choisir mon prénom</button><button class="btn" type="button" data-go="r1">Voir la rotation 1 ›</button></div>
+    </div>
+    <svg class="court" id="figHero" viewBox="-0.9 -1.75 10.8 11.65" role="img" aria-label="Rotation 1 : les deux passeurs sont opposés, zone 1 et zone 4"></svg>
+  </div>
+</section>
+
+<!-- 2. Le système -->
+<style>
+.sys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:start}
+.sys .court{max-height:calc(100svh - 220px)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-top:28px}
+.princ{margin:20px 0 0;display:grid;gap:14px}
+.princ div{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+.princ p{margin:0}
+.sw{width:36px;height:36px;display:grid;place-items:center;font-family:var(--hand2);font-size:16px;border:2.5px solid;border-radius:48% 52% 45% 55%/55% 45% 52% 48%}
+.sw{position:relative}.sw.p{color:var(--cP);background:rgba(58,160,255,.28)}.sw.po{color:var(--cP);border-style:dashed}.sw.r{color:var(--cR)}.sw.c{color:var(--cC)}.sw.l{color:var(--cL)}
+@media (max-width:820px){.sys{grid-template-columns:1fr}.sys .court{max-height:50svh}}
+</style>
+<section class="slide" id="systeme" data-title="Le système" data-desc="Les rôles, ce qu'on gagne, ce qui demande du travail">
+  <div class="wrap">
+    <div class="sys">
+      <div>
+        <h2>Ce que le 6-2 nous apporte</h2>
+        <div class="princ">
+          <div><span class="sw p">P</span><p><b>Le passeur arrière passe.</b> À chaque réception, il « pénètre » : il quitte la ligne arrière pour rejoindre la cible, à 1 m du filet entre les zones 2 et 3.</p></div>
+          <div><span class="sw po">P</span><p><b>Le passeur avant attaque</b>, côté droit (à gauche en rotations 1 et 4), et il contre. Il devient passeur de secours si le passeur arrière touche le premier ballon.</p></div>
+          <div><span class="sw r">R4</span><p><b>Les réceptionneurs-attaquants</b> réceptionnent et attaquent surtout à l'aile gauche.</p></div>
+          <div><span class="sw c">C</span><p><b>Les centraux</b> attaquent vite devant le passeur et contrent au centre.</p></div>
+          <div><span class="sw l">L</span><p><b>Le libéro</b> remplace le central quand il passe à l'arrière, et réceptionne.</p></div>
+        </div>
+      </div>
+      <div><svg class="court" id="figSys" viewBox="-0.9 -1.75 10.8 11.65" role="img" aria-label="Après la réception : trois attaquants avant prêts à attaquer"></svg><div class="legend" data-leg></div></div>
+    </div>
+    <div class="cols">
+      <div class="card"><h3>Ce qu'on y gagne</h3><ul>
+        <li>Trois attaquants au filet dans les six rotations, contre deux en 5-1 quand le passeur est devant.</li>
+        <li>Un passeur de secours en permanence : si le passeur arrière joue le premier ballon, le passeur avant fait la passe.</li>
+        <li>Trois placements de réception seulement : les rotations 4, 5 et 6 reprennent les rotations 1, 2 et 3.</li>
+        <li>Deux passeurs sur le terrain, donc plus de monde impliqué dans la construction.</li></ul></div>
+      <div class="card"><h3>Ce qui demande du travail</h3><ul>
+        <li>On change de passeur toutes les trois rotations : deux styles de passe à apprivoiser.</li>
+        <li>Les passeurs doivent aussi attaquer et contrer quand ils sont devant.</li>
+        <li>Le passeur arrière défend aussi : chacun doit savoir qui passe quand il touche le ballon.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Du 5-1 au 6-2 -->
+<style>
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:24px}
+.duo figure,.tri figure{margin:0}
+.duo .court{max-height:42svh}
+.duo figcaption,.tri figcaption{margin-top:8px;font-size:16px;color:var(--mut)}
+.duo figcaption b,.tri figcaption b{display:block;color:var(--ink);font-family:var(--hand);font-size:28px;font-weight:700;line-height:1.1}
+.tri .court .nm,.duo .court .nm{font-size:.5px}
+.tri .court .note,.duo .court .note{font-size:.85px}
+@media (max-width:560px){.duo{grid-template-columns:1fr}.duo .court{max-height:44svh}}
+</style>
+<section class="slide" id="du-5-1" data-title="Du 5-1 au 6-2" data-desc="Ce qui change pour chacun">
+  <div class="wrap">
+    <h2>Du 5-1 au 6-2 : ce qui change</h2>
+    <p class="lead">En 5-1, quand notre passeur est devant, il ne reste que deux attaquants au filet. En 6-2, le passeur arrière passe toujours, et le passeur avant devient un troisième attaquant.</p>
+    <div class="duo">
+      <figure><svg class="court" id="fig51" viewBox="-0.9 -1.75 10.8 11.65" role="img" aria-label="5-1 avec le passeur devant : deux attaquants"></svg>
+        <figcaption><b>5-1, passeur devant</b>2 attaquants au filet pendant 3 rotations sur 6.</figcaption></figure>
+      <figure><svg class="court" id="fig62" viewBox="-0.9 -1.75 10.8 11.65" role="img" aria-label="6-2 : trois attaquants"></svg>
+        <figcaption><b>6-2, toutes les rotations</b>3 attaquants au filet, le passeur arrière à la cible.</figcaption></figure>
+    </div>
+    <div class="legend" data-leg style="margin-top:14px"></div>
+    <div class="cols" id="whoChanges"></div>
+  </div>
+</section>
+
+<!-- 4. Trois placements -->
+<style>
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin-top:24px}
+.tri .court{max-height:46svh}
+@media (max-width:760px){.tri{grid-template-columns:1fr}.tri .court{max-height:56svh}}
+</style>
+<section class="slide" id="trois-placements" data-title="3 placements" data-desc="Rot. 4, 5, 6 reprennent rot. 1, 2, 3">
+  <div class="wrap">
+    <h2>Seulement trois placements de réception</h2>
+    <p class="lead" id="mirrorTxt"></p>
+    <div class="tri">
+      <figure><svg class="court" id="figA" viewBox="-0.9 -1.75 10.8 11.65" role="img" aria-label="Réception rotations 1 et 4"></svg>
+        <figcaption><b>Rot. 1 et 4</b>La plus longue : le passeur part du fond de la zone 1, caché derrière le réceptionneur (environ 6 m).</figcaption></figure>
+      <figure><svg class="court" id="figB" viewBox="-0.9 -1.75 10.8 11.65" role="img" aria-label="Réception rotations 2 et 5"></svg>
+        <figcaption><b>Rot. 2 et 5</b>La plus courte : le passeur part de la zone 6, monté tout près du filet (environ 1 m).</figcaption></figure>
+      <figure><svg class="court" id="figC" viewBox="-0.9 -1.75 10.8 11.65" role="img" aria-label="Réception rotations 3 et 6"></svg>
+        <figcaption><b>Rot. 3 et 6</b>En latéral : le passeur part de la zone 5, monté derrière le central, et longe le filet (environ 3 m).</figcaption></figure>
+    </div>
+    <div class="legend" data-leg style="margin-top:14px"></div>
+    <p class="lead" style="font-size:18px">Après la réception, le placement est presque toujours le même : passeur arrière à la cible, passeur avant à droite, central au centre, R4 avant à gauche. Seules les rotations 1 et 4 font exception sur la première attaque.</p>
+  </div>
+</section>
+
+<!-- 5. Binômes -->
+<style>
+.bino{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:24px;align-items:start}
+.ptab{width:100%;border-collapse:collapse;font-size:16px}
+.ptab th{font-family:var(--hand2);font-weight:400;font-size:17px;color:var(--mut);text-align:left;padding:6px 8px;border-bottom:2px dashed var(--line)}
+.ptab td{padding:6px 8px;border-bottom:1.5px dashed var(--line);vertical-align:middle}
+.ptab tr.gap td{border-bottom:2px solid var(--ink)}
+.ptab a{color:inherit;text-decoration:none;font-family:var(--hand2);font-size:20px;display:inline-grid;place-items:center;min-width:40px;min-height:40px;border:2px solid var(--line);border-radius:48% 52% 45% 55%/55% 45% 52% 48%}
+.ptab a:hover{border-color:var(--ink)}
+.cell{display:inline-block;padding:3px 10px;border-radius:12px 5px 14px 6px/6px 14px 5px 12px;border:2px solid transparent;line-height:1.2}
+.cell small{display:block;font-size:12px;color:var(--mut)}
+.cell.set{color:var(--cP);border-color:var(--cP)}
+.cell.oh{color:var(--cR);border-color:var(--cR)}
+.cell.mb{color:var(--cC);border-color:var(--cC)}
+.cell.x{border-style:dashed;border-color:var(--line);color:var(--ink)}
+.cell.me{box-shadow:0 0 0 3px var(--ball)}
+.pcards{display:grid;gap:14px}
+.pcards .card ul{margin-top:6px}
+.keyx{font-size:14px;color:var(--mut);margin-top:10px}
+@media (max-width:820px){.bino{grid-template-columns:1fr}}
+@media (max-width:420px){.ptab{font-size:14px}.ptab td,.ptab th{padding:5px 4px}.cell{padding:2px 6px}}
+</style>
+<section class="slide" id="binomes" data-title="Binômes" data-desc="Quel R4 et quel central avec quel passeur">
+  <div class="wrap">
+    <h2>Qui joue avec qui ?</h2>
+    <p class="lead" id="pairLead"></p>
+    <div class="bino">
+      <div><table class="ptab"><thead><tr><th>Rotation</th><th>Passe</th><th>R4 devant</th><th>Central devant</th></tr></thead><tbody id="pairRows"></tbody></table>
+        <p class="keyx">Trait plein : le binôme habituel du passeur. Pointillés : une rotation « croisée » avec l'autre passeur. Touche une rotation pour l'ouvrir.</p></div>
+      <div class="pcards" id="pairCards"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Situation + 6-11. Rotations + 12. Quiz : remplis par le script -->
+<style>
+.rot{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"fig head" "fig panel";column-gap:clamp(20px,4vw,56px);row-gap:14px;max-width:1240px;margin:0 auto;min-height:100%;align-content:center}
+.rot .head{grid-area:head;align-self:end;display:grid;gap:10px}
+.hrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hrow h2{margin-right:auto}
+.rsw{display:flex;gap:4px;align-items:center}
+.rswl{font-family:var(--hand2);font-size:15px;color:var(--mut);margin-right:2px}
+.rsw a{font-family:var(--hand2);font-size:17px;min-width:38px;min-height:38px;display:grid;place-items:center;border:2px solid var(--line);border-radius:48% 52% 45% 55%/55% 45% 52% 48%;color:var(--mut);text-decoration:none}
+.rsw a[aria-current=true]{border-color:var(--ink);color:var(--bg);background:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;color:var(--mut);border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip b{color:var(--ink);font-weight:600}
+.figw{grid-area:fig;align-self:center;position:relative}
+.rot .court{max-height:calc(100svh - 250px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:14px;color:var(--mut);margin-top:6px}
+.legend .hint{justify-content:center}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{width:14px;height:14px;border-radius:50%;border:2px solid;display:inline-block}
+.legend i.lg-p{position:relative;color:var(--cP);background:rgba(58,160,255,.42)}.legend i.lg-po{color:var(--cP);border-style:dashed}.lg-r{color:var(--cR)}.lg-c{color:var(--cC)}.lg-l{color:var(--cL)}
+.legend .hint{flex-basis:100%;text-align:center}
+.zt{display:none;font:inherit;font-size:14px;color:var(--mut);background:none;border:1.5px solid var(--line);border-radius:999px;padding:2px 12px;min-height:32px;align-items:center;gap:7px}
+.isdef .zt{display:inline-flex}
+.mine+.zt{margin-top:10px;align-self:flex-start;justify-self:start;width:auto}
+.zt::before{content:"";width:11px;height:11px;border-radius:3px;border:1.5px solid currentColor}
+.zt[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}.zt[aria-pressed=true]::before{background:var(--ink)}
+.pop{position:absolute;z-index:5;width:min(270px,80vw);background:var(--soft);border:2px solid var(--ink);border-radius:14px 40px 14px 36px/30px 14px 34px 14px;padding:12px 14px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.pop b{font-family:var(--hand2);font-size:20px;font-weight:400}
+.pop p{margin:4px 0 10px;color:var(--mut)}
+.pop .btn{min-height:40px;font-size:16px}
+.panel{grid-area:panel;display:grid;gap:14px;align-content:start}
+.stepbar{display:grid;gap:8px}
+.track{display:flex;gap:10px}
+.grp{display:grid;gap:2px}
+.grp>span{font-family:var(--hand2);font-size:14px;color:var(--mut)}
+.segs{display:flex;gap:4px}
+.seg{border:0;background:none;padding:10px 0;min-width:0;flex:1}
+.seg i{display:block;height:7px;border-radius:4px 2px 5px 2px;background:var(--line);position:relative;overflow:hidden}
+.seg.done i{background:var(--mut)}
+.seg.cur i{background:var(--ball);box-shadow:0 0 10px 1px rgba(255,230,0,.75)}
+.seg.cur{position:relative}
+.seg.cur.run i{background:var(--line);box-shadow:0 0 10px 1px rgba(255,230,0,.45)}
+.seg.cur.run i::after{content:"";position:absolute;inset:0;background:var(--ball);transform-origin:left;animation:fillp var(--d,5s) linear forwards}
+@keyframes fillp{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sbrow{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center}
+.sbrow .btn{min-width:48px;padding:0 12px;font-size:22px;line-height:1}
+.sttl{text-align:center;font-family:var(--hand);font-size:30px;font-weight:700;line-height:1.05}
+.sttl span{display:block;font-family:var(--sans);font-size:13px;color:var(--mut);font-weight:400}
+.play svg{width:16px;height:16px;display:block;fill:currentColor}
+.mine{background:var(--hl);border-radius:6px 22px 8px 26px/24px 6px 20px 8px;padding:14px 18px}
+.mine strong{display:block;font-family:var(--hand2);font-weight:400;font-size:17px;color:var(--ball);text-shadow:0 0 8px rgba(255,230,0,.45);margin-bottom:2px}
+.mine p{margin:0;font-size:18px}
+.mine .btn{margin-top:10px}
+.more{border-top:2px dashed var(--line);padding-top:10px}
+.more summary{font-family:var(--hand2);font-size:19px;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.more h3{font-size:32px;margin-top:8px}
+.more .tag{display:inline-block;margin-top:4px;font-size:14px;color:var(--mut)}
+.more .txt p{margin:10px 0 0}
+.more .ov{margin:8px 0 0;padding-left:1.1em;font-size:15px;color:var(--mut)}
+@media (max-width:900px),(orientation:portrait) and (max-width:1100px){
+ .rot{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"head" "fig" "panel";align-content:start;row-gap:10px}
+ .rot .court{max-height:44svh}
+ .rot .head h2{font-size:40px}
+}
+@media (max-width:480px){.rswl{display:none}.chips{display:none}.legend .hint{display:none}.rot .head h2{font-size:32px;white-space:nowrap}.hrow{flex-wrap:nowrap;gap:8px}.rsw{gap:3px}.rsw a{min-width:30px;min-height:34px;font-size:15px}.legend{font-size:13px;gap:2px 10px}.legend i{width:11px;height:11px}}
+</style>
+<section class="slide" id="situation" data-title="Situation de jeu" data-desc="Un échange complet, de la réception à la contre-attaque" data-anim="rally"></section>
+<section class="slide" id="r1" data-title="Rotation 1" data-desc="La pénétration la plus longue, depuis la zone 1" data-anim="1"></section>
+<section class="slide" id="r2" data-title="Rotation 2" data-desc="La pénétration la plus courte" data-anim="2"></section>
+<section class="slide" id="r3" data-title="Rotation 3" data-desc="Pénétration latérale depuis la zone 5" data-anim="3"></section>
+<section class="slide" id="r4" data-title="Rotation 4" data-desc="Comme la rot. 1, passeurs inversés" data-anim="4"></section>
+<section class="slide" id="r5" data-title="Rotation 5" data-desc="Comme la rot. 2, passeurs inversés" data-anim="5"></section>
+<section class="slide" id="r6" data-title="Rotation 6" data-desc="Comme la rot. 3, passeurs inversés" data-anim="6"></section>
+
+<!-- Balle facile et annonces -->
+<style>
+.lex{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:6px 0 0}
+.lex dt{font-family:var(--hand2);font-size:20px;color:var(--ball);white-space:nowrap;line-height:1.3}
+.lex dd{margin:0}
+.lex dd small{display:block;color:var(--mut);font-size:14px}
+</style>
+<section class="slide" id="balle-facile" data-title="Balle facile et annonces" data-desc="Le placement sur balle facile et les mots à crier">
+  <div class="wrap">
+    <div class="sys">
+      <div>
+        <h2>Balle facile et annonces</h2>
+        <p class="lead">Quand l'adversaire renvoie sans attaquer (une manchette ou une passe par-dessus le filet), on a le temps de construire. Le premier qui la voit crie « Balle facile ! ».</p>
+        <div class="princ">
+          <div><span class="sw r">R4</span><p><b>Les trois avant quittent le filet</b> jusqu'à la ligne des 3 m : ils prennent leur élan et récupèrent les ballons courts.</p></div>
+          <div><span class="sw p">P</span><p><b>Le passeur arrière part tout de suite à la cible</b>, sans attendre la réception.</p></div>
+          <div><span class="sw l">L</span><p><b>Le libéro et le R4 arrière se partagent le fond</b>, à deux : ce ballon est pour eux.</p></div>
+          <div><span class="sw po">P</span><p><b>Le passeur avant reste passeur de secours</b> si le passeur arrière doit jouer le premier ballon.</p></div>
+        </div>
+      </div>
+      <div><svg class="court" id="figFree" viewBox="-0.9 -1.75 10.8 11.65" role="img" aria-label="Placement sur balle facile, depuis le placement de défense"></svg><div class="legend" data-leg></div></div>
+    </div>
+    <div class="cols">
+      <div class="card"><h3>Les mots à crier</h3><dl class="lex">
+        <dt>« J'ai ! »</dt><dd>Je joue ce ballon. Les autres s'écartent et couvrent.</dd>
+        <dt>« Balle facile ! »</dt><dd>L'adversaire renvoie sans attaquer : placement ci-dessus.</dd>
+        <dt>« Secours ! »</dt><dd>Le passeur arrière joue le premier ballon : le passeur avant fait la passe.</dd>
+      </dl></div>
+      <div class="card"><h3>Pour l'attaque</h3><dl class="lex">
+        <dt>« Une ! »</dt><dd>Le central appelle sa tempo 1 devant le passeur.</dd>
+        <dt>« Haute ! »</dt><dd>L'attaquant d'aile demande un ballon haut.</dd>
+        <dt>« Dehors ! »</dt><dd>Le ballon va sortir : on le laisse.<small>Plus tard : « Fond ! » pour l'attaque du fond.</small></dd>
+      </dl></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.quiz .court{touch-action:none}
+.qres{display:grid;gap:10px}
+.verdict{font-family:var(--hand);font-size:40px;font-weight:700;line-height:1}
+.verdict.ok{color:var(--cL)}.verdict.mid{color:var(--ball)}.verdict.ko{color:var(--cR)}
+.qwarn{color:var(--cR);margin:0}
+.score{font-family:var(--hand2);font-size:18px;color:var(--mut)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<section class="slide" id="quiz" data-title="Quiz" data-desc="Place ton pion toi-même" hidden>
+  <div class="rot quiz">
+    <div class="head"><div class="hrow"><h2>Où dois-tu être ?</h2><span class="score" id="qScore">0 sur 0</span></div><p class="mut" id="qAsk" style="margin:0"></p></div>
+    <div class="figw"><svg class="court" id="qSvg" viewBox="-0.9 -1.75 10.8 11.65" role="img" tabindex="0" aria-label="Terrain du quiz : fais glisser ton pion, touche l'endroit voulu, ou utilise les flèches du clavier puis Entrée pour valider"></svg></div>
+    <div class="panel" id="qPanel"></div>
+  </div>
+</section>
+
+<!-- 13. En douceur -->
+<style>
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.steps4 .n{font-size:14px;color:var(--mut);margin-bottom:6px}
+.gold{margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;padding:0;list-style:none}
+.gold li{border-top:2px dashed var(--line);padding-top:12px}
+@media (max-width:1000px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.steps4,.gold{grid-template-columns:1fr}}
+</style>
+<section class="slide" id="adopter" data-title="En douceur" data-desc="Le plan sur quatre étapes et les règles d'or">
+  <div class="wrap">
+    <h2>Adopter le 6-2 en douceur</h2>
+    <p class="lead">Quatre étapes, de la lecture à la maison jusqu'au match. On ajoute une difficulté à la fois.</p>
+    <div class="steps4">
+      <div class="card"><div class="n">Étape 1, à la maison</div><h3>Lire ses placements</h3><p>Chacun parcourt les six rotations sur son prénom, puis rejoue chaque étape jusqu'à la connaître par cœur.</p></div>
+      <div class="card"><div class="n">Étape 2, 1er entraînement</div><h3>Placement à vide</h3><p>Les six rotations sans ballon, puis avec un service lancé à la main. Objectif : zéro faute de position et une pénétration qui part à la frappe.</p></div>
+      <div class="card"><div class="n">Étape 3, 2 ou 3 entraînements</div><h3>Réception et passe</h3><p>Service réel, réception sur la cible, passe du passeur arrière. Commencer par les rotations 2/5 (pénétration courte), puis 3/6, et finir par 1/4 où la pénétration est la plus longue.</p></div>
+      <div class="card"><div class="n">Étape 4, matchs amicaux</div><h3>Le 6-2 complet</h3><p>Au début, des ballons hauts à l'aile, et pour le central un ballon un peu plus haut que la tempo 1. La vraie tempo 1 vient dès que la réception est stable, l'attaque du fond plus tard.</p></div>
+    </div>
+    <ul class="gold">
+      <li><b>Le passeur arrière passe, toujours.</b> S'il touche le premier ballon, il crie « Secours ! » et le passeur avant prend la passe.</li>
+      <li><b>La réception vise la cible :</b> à 1 m du filet, entre les zones 2 et 3, un peu plus haute en rotations 1 et 4 pour laisser au passeur le temps d'arriver.</li>
+      <li><b>Au service adverse, on respecte l'ordre ;</b> dès la frappe, chacun file à son poste.</li>
+      <li><b>Quand on sert, on se place directement en défense.</b> Les règles FIVB 2025-2028 laissent l'équipe au service libre de ses positions ; vérifiez que votre championnat les applique.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<div class="sh" id="sh" hidden><button class="btn" type="button" id="shBtn">↓ Suite plus bas</button></div>
+
+<style>
+.bot{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px max(16px,3vw);border-top:2px dashed var(--line)}
+.toc{justify-self:center;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.toc small{color:var(--mut);font-family:var(--sans);font-size:13px;margin-right:6px}
+@media (max-width:560px){.bot .lbl{display:none}}
+</style>
+<nav class="bot" aria-label="Pages">
+  <button class="btn" id="prevS" type="button" aria-label="Page précédente">‹ <span class="lbl">Précédent</span></button>
+  <button class="btn toc" id="tocBtn" type="button" aria-haspopup="dialog"><small id="tocN"></small><span id="tocT"></span> ▾</button>
+  <button class="btn" id="nextS" type="button" aria-label="Page suivante"><span class="lbl">Suivant</span> ›</button>
+</nav>
+
+<style>
+dialog{border:2px solid var(--ink);border-radius:18px 225px 18px 255px/255px 18px 225px 18px;padding:0;width:min(680px,calc(100vw - 20px));max-height:calc(100svh - 20px);background:#222b2a;color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dlg{padding:22px clamp(16px,3vw,28px);display:grid;gap:14px}
+.dlg h2{font-size:44px}
+.dlg h3{font-size:28px}
+.dlg p{margin:0}
+.dlgbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:2px dashed var(--line);padding-top:14px}
+.pickgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pickgrid .btn{white-space:normal;text-align:left;padding:8px 14px;line-height:1.15;min-height:54px}
+.pickgrid .btn small{display:block;font-family:var(--sans);font-size:13px;color:var(--mut)}
+.pickgrid .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pickgrid .btn[aria-pressed=true] small{color:var(--bg)}
+.pickgrid .pg{grid-column:1/-1;font-family:var(--hand2);font-weight:400;font-size:18px;color:var(--mut);margin:6px 0 -2px}
+.pickgrid .ask{grid-column:1/-1;margin:0;font-size:18px}
+.pickgrid .btn.sub small{color:var(--mut)}
+.toclist{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.toclist button{width:100%;text-align:left;background:none;border:0;border-bottom:1.5px dashed var(--line);padding:10px 4px;display:grid;grid-template-columns:2.2em 1fr;gap:6px;min-height:48px}
+.toclist button[aria-current=true]{background:var(--hl)}
+.toclist b{font-family:var(--hand2);font-weight:400;font-size:20px}
+.toclist small{grid-column:2;color:var(--mut);font-size:14px}
+.toclist .n{color:var(--mut);font-family:var(--hand2);font-size:18px}
+.rgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.rgrid .btn{padding:0;font-size:20px}
+.rgl{grid-column:1/-1;font-family:var(--hand2);font-size:16px;color:var(--mut)}
+.mini{display:grid;gap:6px;border:2px solid var(--ink);border-top-width:5px;border-radius:4px 10px 6px 12px;padding:10px}
+.mini .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mini .lab{font-size:13px;color:var(--mut);text-align:center}
+.slot{border:2px dashed var(--line);background:none;border-radius:12px 6px 14px 6px;padding:6px;min-height:58px;display:grid;align-content:center;text-align:center}
+.slot small{display:block;font-size:12px;color:var(--mut)}
+.slot span{font-family:var(--hand2);font-size:19px}
+.slot[aria-pressed=true]{border-style:solid;border-color:var(--ball);background:var(--hl)}
+.lib{max-width:220px;justify-self:center;width:100%}
+.names{display:grid;gap:8px}
+.names .g{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.names .g>span{font-size:13px;color:var(--mut);width:5.5em}
+.names .btn{min-height:40px;font-size:17px;padding:0 12px}
+.names .btn.used{border-style:dashed;color:var(--mut)}
+.roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:10px}
+.rrow{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center}
+.rrow select,.add input{font-size:16px;min-height:44px;border:2px solid var(--ink);border-radius:12px 4px 14px 5px/5px 14px 4px 12px;background:#222b2a;padding:0 10px;color:var(--ink)}
+.rrow .x{border:0;background:none;color:var(--mut);min-width:40px;min-height:44px;font-size:22px}
+.add{display:flex;gap:8px;margin-top:10px}
+.add input{flex:1}
+details.eff summary{font-family:var(--hand2);font-size:20px;cursor:pointer;min-height:40px;display:flex;align-items:center}
+@media (max-width:560px){.roster{grid-template-columns:1fr}.dlg h2{font-size:38px}}
+</style>
+<dialog id="whoDlg" aria-labelledby="whoT">
+  <form method="dialog" class="dlg">
+    <h2 id="whoT">Qui es-tu ?</h2>
+    <p class="mut gcn" hidden style="font-size:14px">Les visites, les pages vues et le prénom choisi sont comptés pour que le coach voie qui a révisé.</p>
+    <p class="mut">Choisis ton prénom : ton pion ressortira sur tous les schémas et tes consignes s'afficheront à chaque étape. Remplaçant ? On te demandera qui tu remplaces, et ton prénom prendra sa place sur tes schémas (sur ton appareil seulement).</p>
+    <div class="pickgrid" id="whoGrid"></div>
+    <div class="dlgbar"><button class="btn" type="button" data-who="">Je regarde juste</button><button class="btn dark" value="close">Fermer</button></div>
+  </form>
+</dialog>
+<dialog id="tocDlg" aria-labelledby="tocTt">
+  <form method="dialog" class="dlg">
+    <h2 id="tocTt">Sommaire</h2>
+    <div class="rgrid" id="tocR"></div>
+    <ul class="toclist" id="tocList"></ul>
+    <div class="dlgbar"><span></span><button class="btn dark" value="close">Fermer</button></div>
+  </form>
+</dialog>
+<dialog id="teamDlg" aria-labelledby="teamT">
+  <form method="dialog" class="dlg" id="teamF">
+    <h2 id="teamT">L'équipe</h2>
+    <p class="mut">Place l'équipe telle qu'elle démarre en rotation 1. Touche une case, puis un prénom. Si le prénom est déjà placé, les deux joueurs s'échangent.</p>
+    <div class="mini" id="miniCourt"></div>
+    <div class="names" id="names"></div>
+    <details class="eff"><summary>Effectif et postes</summary><div class="roster" id="roster"></div>
+      <div class="add"><input id="newName" placeholder="Prénom d'un nouveau joueur" aria-label="Prénom d'un nouveau joueur"><button class="btn" type="button" id="addBtn">Ajouter</button></div></details>
+    <p class="mut" style="font-size:14px">Tes changements restent sur ton appareil. Tout le monde voit par défaut la compo du coach.</p>
+    <div class="dlgbar"><button class="btn" type="button" id="resetBtn">Revenir à la compo du coach</button><button class="btn dark" value="close">Terminé</button></div>
+  </form>
+</dialog>
+</div>
+
+<script>
+{
+/* ---------- Équipe ---------- */
+const ORDER=['S1','OH1','MB1','S2','OH2','MB2'],ALL=['S1','S2','OH1','OH2','MB1','MB2','L'];
+const RL={S1:'Passeur 1',S2:'Passeur 2',OH1:'R4 n°1',OH2:'R4 n°2',MB1:'Central 1',MB2:'Central 2',L:'Libéro'};
+const RLlong={S1:'passeur 1',S2:'passeur 2',OH1:'R4',OH2:'R4',MB1:'central',MB2:'central',L:'libéro'};
+const POSTES=['Passeur','R4','Central','Libéro'];
+const DEF_ROSTER=[['Alexia','R4'],['Anais','Libéro'],['Antoine','R4'],['Antonin','Libéro'],['Benjamin','R4'],['Florian','R4'],['Ismael','Passeur'],['Mickael','Passeur'],['Pauline','Central'],['Pathé','R4'],['Roger','Central'],['Thibault','Passeur']];
+const DEF_COMP={S1:'Thibault',S2:'Ismael',OH1:'Alexia',OH2:'Florian',MB1:'Pauline',MB2:'Roger',L:'Antonin'};
+const fresh=()=>({roster:DEF_ROSTER.map(([n,p])=>({n,p})),comp:{...DEF_COMP},follow:''});
+let team=fresh(),seen=false;
+try{const s=JSON.parse(localStorage.getItem('v62c-team')||'null');if(s&&s.roster&&s.comp)team=s;seen=!!localStorage.getItem('v62c-seen');}catch(e){}
+const save=()=>{try{localStorage.setItem('v62c-team',JSON.stringify(team));localStorage.setItem('v62c-seen','1');}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nm=role=>team.comp[role]||'—';
+
+/* ---------- Géométrie (mètres ; filet en y=0, notre terrain en bas) ---------- */
+const ON=['Sb','Sf','OHf','OHb','MBf','L'];
+const KIND={Sb:'p',Sf:'p',OHf:'r',OHb:'r',MBf:'c',L:'l'};
+const ABBR={Sb:'P',Sf:'P',OHf:'R4',OHb:'R4',MBf:'C',L:'L'};
+const ZXY={1:[7.5,6.5],2:[7.5,1.5],3:[4.5,1.5],4:[1.5,1.5],5:[1.5,6.5],6:[4.5,6.5]};
+const T=[6.2,0.9];
+const RECEP={
+ A:{Sf:[1.0,1.0],MBf:[4.6,0.9],OHf:[7.0,5.6],OHb:[1.9,6.1],L:[4.5,6.4],Sb:[8.4,6.3]},
+ B:{OHf:[1.7,5.4],Sf:[5.3,0.8],MBf:[6.9,0.9],L:[4.2,6.2],Sb:[6.1,2.1],OHb:[7.1,6.1]},
+ C:{MBf:[1.2,0.8],OHf:[2.0,5.4],Sf:[8.0,1.0],Sb:[3.4,1.9],OHb:[4.5,6.2],L:[7.1,6.2]}};
+const TRS={setter:T,left:[0.6,3.6],mid:[4.9,2.9],right:[8.5,3.6],pipe:[4.2,5.6],lib:[2.6,6.4]};
+const ATT={
+ attG:{left:[0.9,0.45],mid:[3.0,1.4],setter:[4.6,2.3],lib:[1.3,2.9],pipe:[3.0,5.6],right:[5.6,4.2]},
+ attC:{mid:[5.1,0.45],setter:[6.4,2.0],left:[3.4,2.6],right:[7.0,2.4],lib:[3.2,5.4],pipe:[5.6,5.6]},
+ attD:{right:[8.2,0.45],setter:[7.1,2.2],mid:[5.8,1.8],left:[5.0,3.3],pipe:[7.3,5.4],lib:[3.6,5.8]}};
+const ATTR={attG:{hit:'left',deep:['pipe','right']},attC:{hit:'mid',deep:['lib','pipe']},attD:{hit:'right',deep:['lib','pipe']}};
+const ATTB={attG:[[0.9,0.1],2.0,[2.8,-1.5]],attC:[[5.1,0.1],0.7,[4.3,-1.5]],attD:[[8.2,0.1],1.6,[6.8,-1.5]]};
+const DEF={
+ repl:{Sf:[7.6,0.9],MBf:[4.5,0.9],OHf:[1.4,0.9],Sb:[7.0,5.0],OHb:[4.5,8.3],L:[2.0,5.0]},
+ defR:{Sf:[7.6,0.45],MBf:[6.8,0.45],OHf:[2.6,3.0],Sb:[8.2,4.8],L:[2.0,5.1],OHb:[4.8,8.3]},
+ defC:{MBf:[4.5,0.45],OHf:[1.6,3.0],Sf:[7.4,3.0],L:[2.2,5.2],OHb:[4.5,8.3],Sb:[6.8,5.2]},
+ defL:{OHf:[1.4,0.45],MBf:[2.2,0.45],Sf:[6.4,3.0],L:[0.8,4.8],Sb:[7.0,5.1],OHb:[4.2,8.3]}};
+const DOPP={defR:[[8.0,-1.0],'L'],defC:[[4.5,-1.0],'OHb'],defL:[[1.0,-1.0],'Sb']};
+const JOB={
+ defR:{Sf:'block',MBf:'block',OHf:'off',Sb:'wingB',L:'wing',OHb:'deep'},
+ defC:{MBf:'block1',OHf:'off',Sf:'off',L:'wing',OHb:'deep',Sb:'wing'},
+ defL:{OHf:'block',MBf:'block',Sf:'off',L:'wingB',Sb:'wing',OHb:'deep'}};
+
+const zoneOf=(role,r)=>((ORDER.indexOf(role)-(r-1))%6+6)%6+1;
+const isFront=z=>z>=2&&z<=4;
+function ctxOf(r){
+ const Sb=r<=3?'S1':'S2',Sf=r<=3?'S2':'S1';
+ const OHf=isFront(zoneOf('OH1',r))?'OH1':'OH2',OHb=OHf==='OH1'?'OH2':'OH1';
+ const MBf=isFront(zoneOf('MB1',r))?'MB1':'MB2',MBb=MBf==='MB1'?'MB2':'MB1';
+ const role={Sb,Sf,OHf,OHb,MBf,MBb,L:'L'};
+ const zone={};for(const s in role)zone[s]=s==='L'?zoneOf(MBb,r):zoneOf(role[s],r);
+ const type='ABC'[(r-1)%3];
+ return {r,type,role,zone,left:type==='A'?'Sf':'OHf',right:type==='A'?'OHf':'Sf'};
+}
+const N=(c,s)=>esc(nm(c.role[s]));
+function fill(str,c){return str.replace(/\{(\w+)\}/g,(m,k)=>{
+ if(k==='left'||k==='right')k=c[k];
+ if(k==='sideSf')return c.type==='A'?'gauche':'droite';
+ if(k==='sideOHf')return c.type==='A'?'droite':'gauche';
+ return c.role[k]?'<b>'+N(c,k)+'</b>':m;});}
+function slots(c){return {setter:'Sb',mid:'MBf',pipe:'OHb',lib:'L',left:c.left,right:c.right};}
+function fromSlots(c,S){const m=slots(c),o={};for(const k in S)o[m[k]]=S[k];return o;}
+const copy=o=>{const r={};for(const k in o)r[k]=o[k].slice();return r;};
+
+/* ---------- Textes ---------- */
+const TXT={
+ recep:{
+  A:'Réception à trois : {OHb} à gauche, {L} au centre, {OHf} à droite. {Sb} se cache derrière {OHf}, le long de la ligne de droite. {Sf} et {MBf} attendent au filet.',
+  B:'{OHf} recule pour réceptionner à gauche, {L} prend le centre, {OHb} la droite. {Sb} est déjà tout près du filet, juste derrière {Sf} : c\'est la pénétration la plus courte. {MBf} attend au filet à droite de {Sf}.',
+  C:'{OHf} réceptionne à gauche, {OHb} au centre, {L} à droite. {Sb} part de la zone 5 : il se place devant, juste derrière {MBf}. {Sf} attend au filet, déjà du bon côté.'},
+ ov:{
+  A:['{OHf} doit rester plus près du filet que {Sb}.','{Sb} doit rester à droite de {L}.','{MBf} entre {Sf} et {OHf} au filet.'],
+  B:['{Sb} plus loin du filet que {Sf}, et entre {L} et {OHb}.','{MBf} à droite de {Sf}.','{OHf} plus près du filet que {L}.'],
+  C:['{Sb} plus loin du filet que {MBf}, et à gauche de {OHb}.','{OHf} plus près du filet que {OHb}, et à droite de {MBf}.','{Sf} plus près du filet que {L}.']},
+ passe:{
+  A:'À la frappe du service, {Sb} file vers la cible : c\'est la pénétration la plus longue, visez une réception un peu plus haute pour lui laisser le temps d\'arriver. {MBf} prend son élan pour la tempo 1. Particularité de cette rotation : pas d\'échange sur la première attaque, {Sf} attaque à gauche et {OHf} à droite. Ils échangeront au replacement. Plus tard, quand l\'équipe sera à l\'aise, {Sf} et {OHf} pourront échanger dès la frappe du service, pour que {Sf} attaque à droite comme dans les autres rotations.',
+  B:'À la frappe du service, {Sb} n\'a que deux pas à faire jusqu\'à la cible. {MBf} glisse au centre pour la tempo 1, {Sf} se décale à droite pour prendre son élan et {OHf} attaque à gauche.',
+  C:'À la frappe du service, {Sb} longe le filet de gauche à droite jusqu\'à la cible, environ 3 m. Attention à ne pas gêner {MBf}, qui file au centre pour sa tempo 1. {OHf} attaque à gauche, {Sf} est déjà à droite.'},
+ att:{
+  attG:'{left} attaque à l\'aile gauche. Couverture proche, bas sur les jambes : {L} derrière l\'attaquant, {MBf} à l\'intérieur. {Sb} suit sa passe de quelques pas, sans quitter le centre. {OHb} et {right} gardent le fond.',
+  attC:'{MBf} attaque en tempo 1, juste devant {Sb} (au début, un ballon un peu plus haut suffit). Couverture : {left}, {Sb} et {right} autour de l\'attaquant, {L} et {OHb} au fond.',
+  attD:'{right} attaque à l\'aile droite. Couverture proche : {Sb} et {MBf}, et {left} rentre vers l\'intérieur. {OHb} reste au fond, derrière l\'attaquant, et {L} garde le fond côté gauche.'},
+ repl:'Dès que notre ballon passe le filet, chacun rejoint son poste de défense. Devant : {Sf} à droite, {MBf} au centre, {OHf} à gauche. Derrière, défense « 6 arrière » : {L} et {Sb} jouent haut, vers 5 m et un peu à l\'intérieur, pour les ballons courts de leur côté jusqu\'au centre ; {Sb} est ainsi tout près de la cible pour la contre-attaque. {OHb} prend tout le fond.',
+ replA:'Dans cette rotation, {Sf} et {OHf} échangent leur côté à ce moment-là.',
+ replServe:'Et quand c\'est nous qui servons ? Les règles FIVB 2025-2028 laissent l\'équipe au service se placer librement : prenez ce placement dès avant le service, si votre championnat applique cette règle.',
+ defR:'Leur attaquant d\'aile gauche frappe face à notre zone 2. Contre à deux sur la diagonale : {Sf} et {MBf} se placent un peu à l\'intérieur et laissent la ligne. {OHf} quitte le filet vers les 3 m pour la diagonale courte. Derrière : {Sb} se décale sur la ligne et prend aussi les feintes derrière le contre, {L} les ballons courts et mi-longs à gauche, jusqu\'au centre. {OHb} prend tout le fond, coins compris.',
+ defC:'Leur central attaque vite au centre : {MBf} contre seul. {OHf} et {Sf} reculent vers la ligne des 3 m. {L} et {Sb} restent hauts pour les ballons courts jusqu\'au centre, {OHb} prend tout le fond.',
+ defL:'Leur pointu attaque face à notre zone 4. Contre à deux sur la diagonale : {OHf} et {MBf} se placent un peu à l\'intérieur et laissent la ligne. {Sf} recule vers les 3 m pour la diagonale courte. {L} se décale sur la ligne et prend aussi les feintes derrière le contre, {Sb} les ballons courts à droite jusqu\'au centre, {OHb} tout le fond. Si {Sb} touche le ballon, {Sf} devient le passeur.'};
+const ME={
+ recep:{
+  A:{Sb:'Cache-toi derrière {OHf}, côté droit : plus loin du filet que lui (au moins une partie d\'un pied), et à droite de {L}. Dès la frappe du service, file vers la cible : c\'est ta pénétration la plus longue.',
+     Sf:'Attends au filet à gauche, à gauche de {MBf}. Dans cette rotation, tu attaques à l\'aile gauche : recule pour ton élan dès que le ballon est réceptionné.',
+     OHf:'Tu réceptionnes le couloir droit, en restant devant {Sb}. Dans cette rotation, tu attaques ensuite à l\'aile droite.',
+     OHb:'Tu réceptionnes le couloir gauche. Reste derrière {Sf} jusqu\'à la frappe du service.',
+     MBf:'Au filet, au centre, entre {Sf} et {OHf}. Prépare ton appel pour la tempo 1.',
+     L:'Tu réceptionnes au centre et tu prends un maximum de ballons. Reste derrière {MBf}.'},
+  B:{Sb:'Monte au plus près du filet, juste derrière {Sf}, entre {L} et {OHb}. Ta pénétration est très courte.',
+     Sf:'Au filet, devant {Sb} et à gauche de {MBf}. Dès la frappe, décale-toi à droite pour prendre ton élan.',
+     OHf:'Tu recules réceptionner le couloir gauche, en restant devant {L}. Ensuite, tu attaques à l\'aile gauche.',
+     OHb:'Tu réceptionnes le couloir droit. Ensuite : couverture, ou attaque du fond au centre quand on la travaillera.',
+     MBf:'Au filet à droite de {Sf}. Dès la frappe, glisse au centre pour ta tempo 1.',
+     L:'Tu réceptionnes au centre, derrière {OHf} et à gauche de {Sb}.'},
+  C:{Sb:'Tu pars de la zone 5 : place-toi devant, juste derrière {MBf} et à gauche de {OHb}. À la frappe, longe le filet vers la droite jusqu\'à la cible, en passant derrière {MBf}.',
+     Sf:'Au filet à droite. Tu es déjà du bon côté pour attaquer.',
+     OHf:'Tu réceptionnes le couloir gauche, devant {OHb} et à droite de {MBf}. Puis tu attaques à l\'aile gauche.',
+     OHb:'Tu réceptionnes au centre, derrière {OHf}.',
+     MBf:'Au filet côté gauche, devant {Sb}. Dès la frappe, file au centre pour ta tempo 1.',
+     L:'Tu réceptionnes le couloir droit, derrière {Sf}.'}},
+ passe:{Sb:'File à la cible dès la frappe du service. Si tu dois jouer le premier ballon, crie « Secours ! » : {Sf} fera la passe.',
+  Sf:'Recule derrière la ligne des 3 m pour ton élan à l\'aile {sideSf}. Tu es aussi le passeur de secours.',
+  OHf:'Après ta réception, recule pour ton élan à l\'aile {sideOHf}.',
+  OHb:'Après ta réception, place-toi au centre arrière : couverture, et plus tard attaque du fond.',
+  MBf:'Appel rapide devant le passeur : en tempo 1, tu dois être en l\'air quand le ballon arrive dans ses mains. Pour démarrer, on peut jouer un ballon un peu plus haut.',
+  L:'Vise la cible : 1 m du filet, entre les zones 2 et 3. Puis replace-toi pour couvrir.'},
+ hit:'C\'est toi qui attaques. Regarde le contre adverse avant de frapper.',
+ set:'Tu fais la passe, puis tu suis ton ballon de quelques pas pour couvrir, sans quitter le centre : tu dois pouvoir rejouer la deuxième touche.',
+ close:'Couverture proche : jambes fléchies, mains basses, à 2 ou 3 m de l\'attaquant pour relever un ballon contré.',
+ deep:'Couverture lointaine : tu gardes l\'espace derrière et sur le côté.',
+ repl:{Sf:'Zone 2 au filet : tu contres leur attaquant d\'aile gauche.',MBf:'Centre du filet : tu contres partout.',OHf:'Zone 4 au filet : tu contres leur pointu.',
+  Sb:'Zone 1, haut (vers 5 m) et un peu à l\'intérieur : ballons courts de ton côté, jusqu\'au centre. Tu repars à la cible dès que le ballon est relevé.',OHb:'Zone 6, au fond : tout le fond est pour toi, coins compris.',L:'Zone 5, haut (vers 5 m) et un peu à l\'intérieur : ballons courts et mi-longs de ton côté, jusqu\'au centre.'},
+ job:{block:'Contre sur la diagonale : place-toi un peu à l\'intérieur de l\'attaquant et laisse la ligne. Mains au-dessus du filet, tu fermes avec ton partenaire.',block1:'Contre seul face à leur central.',
+  off:'Tu quittes le filet vers la ligne des 3 m : feintes et diagonale courte.',wingB:'Le contre laisse la ligne : tu te décales sur la ligne, vers 5 m. Attaques le long de la ligne, feintes derrière le contre et ballons courts de ton côté. Le fond, c\'est pour le R4 en 6.',
+  wing:'Tu joues haut (vers 5 m), 2 m à l\'intérieur de la ligne : ballons courts et mi-longs de ton côté, jusqu\'au centre. Le fond, c\'est pour le R4 en 6.',
+  deep:'Tout le fond est pour toi, coins compris, y compris les ballons déviés par le contre : lis l\'attaquant et pars dès la frappe.'},
+ bench:'Tu es sur le banc dans cette rotation : {L} prend ta place à l\'arrière.'};
+const SD={Sb:'Passeur arrière : c\'est lui qui passe.',Sf:'Passeur avant : il attaque et contre.',OHf:'R4 à l\'avant : réceptionne et attaque.',OHb:'R4 à l\'arrière : réceptionne et couvre.',MBf:'Central à l\'avant : tempo 1 et contre.',L:'Libéro'};
+
+/* ---------- Étapes ---------- */
+const STEPS=[
+ {k:'base',pill:'Base',title:'Position de base',from:null,act:'all'},
+ {k:'recep',pill:'Réception',title:'Réception de service',from:'base',act:'all'},
+ {k:'passe',pill:'Après réception',title:'Après la réception',from:'recep',act:c=>['Sb','L'],early:c=>['Sb']},
+ {k:'attG',pill:'Attaque gauche',title:'Option 1 : attaque à l\'aile gauche',from:'passe',act:c=>[c.left,'Sb'],early:c=>[c.left]},
+ {k:'attC',pill:'Attaque centre',title:'Option 2 : attaque au centre',from:'passe',act:c=>['MBf','Sb'],early:c=>['MBf']},
+ {k:'attD',pill:'Attaque droite',title:'Option 3 : attaque à l\'aile droite',from:'passe',act:c=>[c.right,'Sb'],early:c=>[c.right]},
+ {k:'repl',pill:'Replacement',title:'Replacement en défense',from:'attG',act:'all'},
+ {k:'defR',pill:'Défense zone 2',title:'Si leur attaque arrive face à notre zone 2',from:'repl',act:c=>['Sf','MBf','L']},
+ {k:'defC',pill:'Défense centre',title:'Si leur attaque arrive au centre',from:'repl',act:c=>['MBf','OHb']},
+ {k:'defL',pill:'Défense zone 4',title:'Si leur attaque arrive face à notre zone 4',from:'repl',act:c=>['OHf','MBf','Sb']}];
+const GROUPS=[['Placement',[0,1]],['Attaque',[2,3,4,5]],['Défense',[6,7,8,9]]];
+const RALLY=[
+ {k:'recep',from:null,act:'all',pill:'Service adverse',title:'Le service adverse arrive',t:'Nous sommes en rotation 2. {OHf}, {L} et {OHb} réceptionnent. {Sb}, passeur arrière, est caché juste derrière {Sf}.'},
+ {k:'passe',from:'recep',act:c=>['Sb','L'],early:c=>['Sb'],pill:'Réception',title:'Réception et pénétration',t:'{L} réceptionne vers la cible. Pendant que le ballon monte, {Sb} a déjà pénétré : il l\'attend à 1 m du filet. Les trois attaquants avant prennent leur élan.'},
+ {k:'attG',from:'passe',act:c=>['OHf','Sb'],early:c=>['OHf'],pill:'Attaque',title:'Passe et attaque',t:'{Sb} passe à {OHf} à l\'aile gauche. Les autres couvrent l\'attaquant, bas sur les jambes.'},
+ {k:'repl',from:'attG',act:'all',pill:'Replacement',title:'Le ballon passe : on se replace',t:'Chacun rejoint son poste de défense. {Sb} reste en zone 1, à quelques pas de la cible.'},
+ {k:'defR',from:'repl',act:c=>['Sf','MBf','L'],pill:'Défense',title:'Ils contre-attaquent',t:'Leur attaquant d\'aile gauche frappe face à notre zone 2 : {Sf} et {MBf} contrent, {L} défend la diagonale.'},
+ {k:'ca',from:'defR',act:c=>['L','Sb'],early:c=>['Sb'],pill:'Contre-attaque',title:'Notre contre-attaque',t:'La défense de {L} part vers la cible. {Sb}, parti de la zone 1, n\'a que quelques pas à faire, et on retrouve trois attaquants avant.'}];
+
+function frameFor(k,c){
+ switch(k){
+  case 'base':{const o={};for(const s of ON)o[s]=ZXY[c.zone[s]].slice();return o;}
+  case 'recep':return copy(RECEP[c.type]);
+  case 'passe':return copy(fromSlots(c,TRS));
+  case 'attG':case 'attC':case 'attD':return copy(fromSlots(c,ATT[k]));
+  case 'ca':{const f=copy(fromSlots(c,TRS));f.L=DEF.defR.L.slice();return f;}
+  default:return copy(DEF[k]);}}
+const near=(p,d=[.3,-.35])=>[p[0]+d[0],p[1]+d[1]];
+function ballFor(k,c,f){
+ if(k==='passe'){const r=near(RECEP[c.type].L);return [{a:[4.2,-1.6],b:r,h:1.2,ph:0},{a:r,b:T,h:2.0,ph:0}];}
+ if(ATTB[k]){const [h,a,o]=ATTB[k];return [{a:T,b:h,h:a,ph:0},{a:h,b:o,h:.2,ph:1}];}
+ if(DOPP[k]){const [o,s]=DOPP[k];return [{a:o,b:near(f[s]),h:.3,ph:1}];}
+ if(k==='ca')return [{a:near(DEF.defR.L),b:T,h:1.8,ph:0}];
+ return [];}
+function textFor(k,c){
+ if(k==='base'){const srv=Object.keys(c.zone).find(s=>s!=='L'&&c.zone[s]===1);const isMB=srv==='MBb';
+  return `<p>Les positions officielles, comme sur la feuille de match. <b>${N(c,'Sb')}</b> est le passeur arrière (zone ${c.zone.Sb}) : c'est lui qui passe. <b>${N(c,'Sf')}</b> est le passeur avant (zone ${c.zone.Sf}) : il attaque.</p><p><b>${N(c,'L')}</b> (libéro) remplace <b>${N(c,'MBb')}</b> à l'arrière. Si on a le service dans cette rotation, c'est <b>${N(c,srv)}</b> qui sert${isMB?` : le libéro ne peut pas servir, donc ${N(c,'MBb')} reste sur le terrain pendant cette série de services`:''}.</p>`;}
+ if(k==='recep')return `<p>${fill(TXT.recep[c.type],c)}</p><p class="mut" style="font-size:15px">À respecter jusqu'à la frappe du service. La position se juge sur les appuis au sol : au moins une partie d'un pied doit être du bon côté.</p><ul class="ov">${TXT.ov[c.type].map(x=>`<li>${fill(x,c)}</li>`).join('')}</ul>`;
+ if(k==='passe')return `<p>${fill(TXT.passe[c.type],c)}</p><p>${fill('Si {Sb} doit jouer le premier ballon, il crie « Secours ! » et c\'est {Sf} qui fait la passe.',c)}</p>`;
+ if(TXT.att[k])return `<p>${fill(TXT.att[k],c)}</p>`;
+ if(k==='repl')return `<p>${fill(TXT.repl,c)}</p>${c.type==='A'?`<p>${fill(TXT.replA,c)}</p>`:''}<p class="mut" style="font-size:15px">${TXT.replServe}</p>`;
+ return `<p>${fill(TXT[k],c)}</p>`;}
+function tagFor(k,c){
+ if(k==='base')return 'Propre à cette rotation';
+ if(k==='recep'||k==='passe')return `Même placement qu'en rotation ${c.r<=3?c.r+3:c.r-3}, avec les rôles inversés`;
+ if(ATT[k])return c.type==='A'?'Particularité des rotations 1 et 4 : passeur avant à gauche':'Identique en rotations 2, 3, 5 et 6';
+ return 'Identique dans les six rotations';}
+function meFor(k,c,s){
+ if(s==='MBb')return fill(ME.bench,c);
+ if(k==='base')return `Tu démarres en zone ${c.zone[s]}, ${isFront(c.zone[s])?'à l\'avant':'à l\'arrière'}.`;
+ if(k==='recep')return fill(ME.recep[c.type][s],c);
+ if(k==='passe'||k==='ca')return fill(ME.passe[s],c);
+ if(ATT[k]){const m=slots(c),R=ATTR[k];const sl=Object.keys(m).find(x=>m[x]===s);
+  if(sl===R.hit)return ME.hit;if(sl==='setter')return ME.set;return R.deep.includes(sl)?ME.deep:ME.close;}
+ if(k==='repl')return ME.repl[s];
+ let t=ME.job[JOB[k][s]];if(k==='defL'&&s==='Sb')t+=' Si tu le touches, '+fill('{Sf}',c)+' fait la passe.';return t;}
+const plain=h=>h.replace(/<[^>]+>/g,'');
+
+/* ---------- Dessin à la craie ---------- */
+let uid=0,sd=7;const rn=()=>((sd=sd*16807%2147483647)/2147483647),jit=a=>(rn()-.5)*2*a,f2=v=>v.toFixed(2);
+const seedOf=str=>{let h=11;for(const ch of String(str))h=(h*31+ch.charCodeAt(0))%2147483646;return h+1;};
+function hline(x1,y1,x2,y2,j=.04,bow=.1){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,b=jit(bow)*Math.min(1,L/3);
+ const mx=(x1+x2)/2-dy/L*b,my=(y1+y2)/2+dx/L*b;return `M${f2(x1+jit(j))} ${f2(y1+jit(j))}Q${f2(mx)} ${f2(my)} ${f2(x2+jit(j))} ${f2(y2+jit(j))}`;}
+function hcirc(r){const n=12,st=rn()*6.28,ov=.3+rn()*.35,pts=[];
+ for(let i=0;i<=n;i++){const a=st+(6.28+ov)*i/n,rr=r*(1+jit(.05))+r*.08*i/n;pts.push([Math.cos(a)*rr,Math.sin(a)*rr]);}
+ let d=`M${f2(pts[0][0])} ${f2(pts[0][1])}`;
+ for(let i=1;i<pts.length-1;i++){const m=[(pts[i][0]+pts[i+1][0])/2,(pts[i][1]+pts[i+1][1])/2];d+=`Q${f2(pts[i][0])} ${f2(pts[i][1])} ${f2(m[0])} ${f2(m[1])}`;}
+ return d+`L${f2(pts[n][0])} ${f2(pts[n][1])}`;}
+function courtSVG(id,zones){sd=seedOf(id);const hp=`<defs><pattern id="${id}-h" width=".28" height=".28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V.28" stroke="#eeefe8" stroke-width=".045" opacity=".3"/></pattern></defs>`;
+ const L=(a,b,c,d,cls='ln')=>`<path class="${cls}" d="${hline(a,b,c,d)}"/>`;
+ return hp+`<g class="board">${L(-.2,9,9.2,9)}${L(-.1,9.04,9.12,8.97,'ln2')}${L(0,-.12,0,9.2)}${L(.04,-.05,-.03,9.12,'ln2')}${L(9,-.12,9,9.2)}${L(8.96,-.05,9.04,9.12,'ln2')}${L(-.15,3,9.15,3)}${L(0,-1.6,0,-.1,'lnf')}${L(9,-1.6,9,-.1,'lnf')}</g>
+<text class="side" x="8.9" y="-1.3">camp adverse</text>
+<g class="zl" style="display:${zones?'block':'none'}">${[1,2,3,4,5,6].map(z=>`<text x="${ZXY[z][0]-1.05}" y="${ZXY[z][1]-.85}">${z}</text>`).join('')}</g>
+<path class="net" d="${hline(-.5,0,9.5,0,.03,.06)}"/><path class="net2" d="${hline(-.45,.08,9.45,.06,.03,.06)}"/><path class="post" d="${hline(-.5,-.25,-.5,.3,.02,.02)}"/><path class="post" d="${hline(9.5,-.25,9.5,.3,.02,.02)}"/>
+<g class="zn"></g><g class="mv"></g><g class="ex"></g><g class="pl"></g><g class="bx"></g>`;}
+function pionSVG(s,kind,abbr,out){sd=seedOf(s+kind+abbr);return `<g class="pn k-${kind}${out?' out':''}" data-s="${s}"><circle class="bgc" r=".5"/><circle class="ringh h2" r=".95"/><circle class="ringh" r=".82"/><path class="ring" d="${hcirc(.72)}"/><circle class="fillc" r=".4"/><path class="dot" d="${hcirc(.44)}"/><text class="ab">${abbr}</text><text class="nm"></text></g>`;}
+function placeLabels(svg,f,names){
+ const ks=Object.keys(f);
+ for(const s of ks){const g=svg.querySelector(`.pn[data-s="${s}"]`);if(!g)continue;const t=g.querySelector('.nm');
+  const name=names[s]||'';t.textContent=name;const [x,y]=f[s];const w=name.length*.22;
+  let L=false,R=false;for(const o of ks){if(o===s)continue;const dx=f[o][0]-x,dy=f[o][1]-y;if(Math.abs(dy)<.95&&Math.abs(dx)<1.9){if(dx<0)L=true;else R=true;}}
+  let mode='below';
+  if(L&&!R&&x+.56+w<9.85)mode='right';else if(R&&!L&&x-.56-w>-.85)mode='left';
+  if(mode==='below'&&y>8.6)mode='above';
+  const a={below:[0,.86,'middle'],above:[0,-.62,'middle'],right:[.56,.14,'start'],left:[-.56,.14,'end']}[mode];
+  t.setAttribute('x',a[0]);t.setAttribute('y',a[1]);t.setAttribute('text-anchor',a[2]);}}
+const setPos=(g,p)=>g.setAttribute('transform',`translate(${p[0].toFixed(3)} ${p[1].toFixed(3)})`);
+function ctrl(p0,p1,h){const mx=(p0[0]+p1[0])/2,my=(p0[1]+p1[1])/2,dx=p1[0]-p0[0],dy=p1[1]-p0[1],L=Math.hypot(dx,dy)||1;return [mx+dy/L*h*.35,my-dx/L*h*.35];}
+const bez=(p0,c,p1,t)=>[(1-t)**2*p0[0]+2*(1-t)*t*c[0]+t*t*p1[0],(1-t)**2*p0[1]+2*(1-t)*t*c[1]+t*t*p1[1]];
+const arrow=(a,b,kind,min=.8,eo=.56,so=.56)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<min||d-so-eo<.3)return '';sd=seedOf(a.join()+b.join());
+ const ux=(b[0]-a[0])/d,uy=(b[1]-a[1])/d,a0=[a[0]+ux*so,a[1]+uy*so],e=[a[0]+ux*(d-eo),a[1]+uy*(d-eo)],L=d-so-eo,bw=jit(.18)*Math.min(1,L/2);
+ const q=[(a0[0]+e[0])/2-uy*bw,(a0[1]+e[1])/2+ux*bw];let tx=e[0]-q[0],ty=e[1]-q[1];const tl=Math.hypot(tx,ty)||1;tx/=tl;ty/=tl;
+ const h=.22,c=Math.cos(.5),sn=Math.sin(.5),h1=[e[0]-h*(tx*c-ty*sn),e[1]-h*(ty*c+tx*sn)],h2=[e[0]-h*(tx*c+ty*sn),e[1]-h*(ty*c-tx*sn)];
+ return `<g class="mvp s-${kind}"><path class="al" pathLength="1" d="M${f2(a0[0])} ${f2(a0[1])}Q${f2(q[0])} ${f2(q[1])} ${f2(e[0])} ${f2(e[1])}"/><path class="ah" d="M${f2(h1[0])} ${f2(h1[1])}L${f2(e[0])} ${f2(e[1])}L${f2(h2[0])} ${f2(h2[1])}"/></g>`;};
+const oppSVG=p=>{const right=p[0]>5;return `<g class="op" transform="translate(${p[0]} ${p[1]})"><path class="opx" d="M-.3 -.3L.32 .28M.3 -.32L-.28 .3"/><text x="${right?-.55:.55}" text-anchor="${right?'end':'start'}">attaquant adverse</text></g>`;};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const followState=c=>{if(!team.follow)return null;for(const s in c.role)if(c.role[s]===team.follow)return s;return null;};
+const wide=()=>matchMedia('(min-width: 901px)').matches&&!matchMedia('(orientation: portrait) and (max-width: 1100px)').matches;
+
+/* ---------- Zones de défense ---------- */
+const ZB={repl:['Sf','MBf','OHf'],defR:['Sf','MBf'],defC:['MBf'],defL:['OHf','MBf']};
+const ZD=6.5,ZR={repl:{L:[0,0,4.5,ZD],Sb:[4.5,0,9,ZD],OHb:[0,ZD,9,9]},
+ defR:{OHf:[0,0,4.5,3],L:[0,3,4.5,ZD],Sb:[4.5,0,9,ZD],OHb:[0,ZD,9,9]},
+ defC:{OHf:[0,0,4.5,3],Sf:[4.5,0,9,3],L:[0,3,4.5,ZD],Sb:[4.5,3,9,ZD],OHb:[0,ZD,9,9]},
+ defL:{Sf:[4.5,0,9,3],Sb:[4.5,3,9,ZD],L:[0,0,4.5,ZD],OHb:[0,ZD,9,9]}};
+let showZones=true;try{showZones=localStorage.getItem('v62c-zones')!=='0';}catch(e){}
+function clipHP(poly,a,b,c){const out=[];for(let i=0;i<poly.length;i++){const P=poly[i],Q=poly[(i+1)%poly.length],fp=a*P[0]+b*P[1]-c,fq=a*Q[0]+b*Q[1]-c;
+ if(fp<=0)out.push(P);if((fp<0&&fq>0)||(fp>0&&fq<0)){const t=fp/(fp-fq);out.push([P[0]+(Q[0]-P[0])*t,P[1]+(Q[1]-P[1])*t]);}}return out;}
+const ptsOf=a=>a.map(p=>f2(p[0])+','+f2(p[1])).join(' ');
+function drawZones(st){const zg=st.svg.querySelector('.zn');if(!zg||st.i<0)return;const k=st.steps[st.i].k,c=ctxOf(st.r),f=st.pos;
+ st.sec.classList.toggle('isdef',!!ZB[k]);
+ if(!ZB[k]||!showZones||!f){zg.innerHTML='';return;}
+ const bl=ZB[k],fs=followState(c),opp=DOPP[k];let h='';
+ for(const [s,[x0,y0,x1,y1]] of Object.entries(ZR[k]))h+=`<polygon class="zp k-${KIND[s]}${s===fs?' mez':''}" points="${ptsOf([[x0,y0],[x1,y0],[x1,y1],[x0,y1]])}"/>`;
+ if(opp){const A=opp[0],xs=bl.map(x=>f[x][0]),ls=A[0]>5?1:A[0]<4?-1:0,xl=Math.min(...xs)-.45-(ls<0?.3:0),xr=Math.max(...xs)+.45+(ls>0?.3:0),cx=(xl+xr)/2;
+  let dx=cx-A[0],dy=-A[1];const dl=Math.hypot(dx,dy);dx/=dl;dy/=dl;
+  const L=bl.length>1?6:5,w=(xr-xl)*dy*.6,nx=-dy,ny=dx;
+  const wr=w*(ls>0?1.8:1),wl=w*(ls<0?1.8:1);
+  let sh=[[xl,0],[xr,0],[xr+dx*L-nx*wr,dy*L-ny*wr],[xl+dx*L+nx*wl,dy*L+ny*wl]];
+  sh=clipHP(sh,-1,0,0);sh=clipHP(sh,1,0,9);sh=clipHP(sh,0,-1,0);
+  if(sh.length>2)h+=`<polygon points="${ptsOf(sh)}" fill="url(#${st.id}-h)"/>`;}
+ zg.innerHTML=h;}
+const zoneNote=k=>ZB[k]?`<p class="mut" style="font-size:15px">Zones colorées : ce que chacun défend. Les ailes arrière prennent les ballons courts jusqu'au centre, le R4 en 6 tout le fond${k==='repl'?' ; les trois joueurs avant sont au contre':''}.${DOPP[k]?' Zone hachurée : l\'ombre du contre, que l\'attaque frappée atteint rarement ; plus loin, le ballon peut passer au-dessus des mains.':''}</p>`:'';
+document.addEventListener('click',e=>{const b=e.target.closest('.zt');if(!b)return;showZones=!showZones;try{localStorage.setItem('v62c-zones',showZones?'1':'0');}catch(x){}
+ document.querySelectorAll('.zt').forEach(z=>z.setAttribute('aria-pressed',showZones));
+ anims.forEach(st=>{drawZones(st);st.svg.querySelector('.zn').classList.add('on');});});
+
+/* ---------- Diapos animées ---------- */
+const anims=[];
+const LEGEND='<span><i class="lg-p"></i>passeur qui passe</span><span><i class="lg-po"></i>passeur qui attaque</span><span><i class="lg-r"></i>R4</span><span><i class="lg-c"></i>central</span><span><i class="lg-l"></i>libéro</span>';
+const ICON_PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l11 6-11 6z"/></svg>',ICON_PAUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>';
+function buildAnim(sec){
+ const rally=sec.dataset.anim==='rally';const r=rally?2:+sec.dataset.anim;const steps=rally?RALLY:STEPS;const id='f'+(uid++);
+ const groups=rally?[['Échange complet',[0,1,2,3,4,5]]]:GROUPS;
+ sec.innerHTML=`<div class="rot"><div class="head"><div class="hrow"><h2>${rally?'Une situation de jeu':'Rotation '+r}</h2>${rally?'':`<nav class="rsw" aria-label="Changer de rotation en gardant l'étape"><span class="rswl">Rot.</span>${[1,2,3,4,5,6].map(i=>`<a href="#r${i}" data-r="${i}" aria-current="${i===r}" aria-label="Rotation ${i}">${i}</a>`).join('')}</nav>`}</div><div class="chips"></div></div>
+ <div class="figw"><svg class="court" viewBox="-0.9 -1.75 10.8 11.65" role="img" aria-label="${rally?'Échange complet en rotation 2':'Schéma animé de la rotation '+r}">${courtSVG(id,false)}</svg>
+  <div class="legend">${LEGEND}<span class="hint">Touche un pion pour le détail, le terrain pour rejouer. Glisse pour changer d'étape.</span></div>
+  <div class="pop" hidden></div></div>
+ <div class="panel"><div class="stepbar"><div class="track">${groups.map(([l,ix])=>`<div class="grp" style="flex:${ix.length}"><span>${l}</span><div class="segs">${ix.map(i=>`<button class="seg" type="button" data-i="${i}" aria-label="${steps[i].pill}"><i></i></button>`).join('')}</div></div>`).join('')}</div>
+  <div class="sbrow"><button class="btn" type="button" data-a="prev" aria-label="Étape précédente">‹</button><div class="sttl" aria-live="polite"></div><button class="btn dark" type="button" data-a="next" aria-label="Étape suivante">›</button><button class="btn play" type="button" data-a="play" aria-label="Lecture automatique">${ICON_PLAY}</button></div></div>
+  <div class="mine"></div>
+  <button class="zt" type="button" aria-pressed="${showZones}">Zones de défense</button>
+  <details class="more"><summary>Explications de l'étape</summary><h3></h3><span class="tag"></span><div class="txt"></div></details></div></div>`;
+ const svg=sec.querySelector('svg');
+ svg.querySelector('.pl').innerHTML=ON.map(s=>pionSVG(s,KIND[s],ABBR[s],s==='Sf')).join('');
+ const st={sec,svg,id,r,rally,steps,i:-1,pos:null,raf:0,auto:0};
+ sec.querySelector('.more').open=wide();
+ sec.querySelector('.more').addEventListener('toggle',updHint);
+ sec.querySelectorAll('.seg').forEach(b=>b.onclick=()=>{stopAuto(st);show(st,+b.dataset.i,true);});
+ sec.querySelector('.sbrow').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;
+  if(a==='prev'){stopAuto(st);if(st.i>0)show(st,st.i-1,true);else goSlide(cur-1);}
+  if(a==='next'){stopAuto(st);if(st.i<steps.length-1)show(st,st.i+1,true);else goSlide(cur+1);}
+  if(a==='play'){st.auto?stopAuto(st):startAuto(st);}};
+ sec.querySelectorAll('.rsw a').forEach(a=>a.onclick=e=>{e.preventDefault();const t=slides.find(s=>s.id==='r'+a.dataset.r);if(!t||t===sec)return;
+  const keep=st.i;goSlide(slides.indexOf(t),false);const ts=t._st;ts.pos=null;show(ts,Math.max(0,keep),false);});
+ sec.querySelector('.mine').onclick=e=>{if(e.target.closest('[data-who-open]'))openWho();};
+ // glisser sur le terrain = étape ; toucher un pion = fiche
+ let p0=null;
+ svg.addEventListener('pointerdown',e=>{p0={x:e.clientX,y:e.clientY};});
+ svg.addEventListener('pointerup',e=>{if(!p0)return;const dx=e.clientX-p0.x,dy=e.clientY-p0.y;p0=null;
+  if(Math.abs(dx)>40&&Math.abs(dx)>1.4*Math.abs(dy)){stopAuto(st);hidePop(st);if(dx<0){if(st.i<steps.length-1)show(st,st.i+1,true);}else if(st.i>0)show(st,st.i-1,true);return;}
+  if(Math.hypot(dx,dy)<10){const g=e.target.closest('.pn');const pop=st.sec.querySelector('.pop');if(g)showPop(st,g);else if(!pop.hidden)hidePop(st);else show(st,st.i,true);}});
+ anims.push(st);return st;}
+function names(c){const o={};for(const s of ON)o[s]=nm(c.role[s]);return o;}
+function showPop(st,g){const c=ctxOf(st.r),s=g.dataset.s,role=c.role[s],pop=st.sec.querySelector('.pop'),wr=st.sec.querySelector('.figw').getBoundingClientRect(),gr=g.getBoundingClientRect();
+ const desc=s==='L'?`Libéro, à la place de ${N(c,'MBb')}.`:SD[s];
+ pop.innerHTML=`<b>${esc(nm(role))}</b><p>${RL[role]} · ${desc} Zone de départ : ${c.zone[s]}.</p>${team.follow===role?'':`<button class="btn" type="button" data-f="${role}">C'est moi</button>`}`;
+ pop.hidden=false;const w=pop.offsetWidth,h=pop.offsetHeight;let x=gr.left-wr.left+gr.width/2-w/2,y=gr.top-wr.top-h-8;
+ if(y<0)y=gr.bottom-wr.top+8;x=Math.max(0,Math.min(wr.width-w,x));pop.style.left=x+'px';pop.style.top=y+'px';
+ const b=pop.querySelector('[data-f]');if(b)b.onclick=()=>{setFollow(b.dataset.f);hidePop(st);};}
+function hidePop(st){const p=st.sec.querySelector('.pop');if(p)p.hidden=true;}
+function panel(st){
+ const c=ctxOf(st.r),sd0=st.steps[st.i],sec=st.sec;
+ sec.querySelector('.chips').innerHTML=st.rally?`<span class="chip">Rotation 2 : <b>${N(c,'Sb')}</b> passe, <b>${N(c,'Sf')}</b> attaque</span>`
+  :`<span class="chip">Passe : <b>${N(c,'Sb')}</b></span><span class="chip">Attaque : <b>${N(c,'Sf')}</b></span><span class="chip">Libéro <b>${N(c,'L')}</b> pour <b>${N(c,'MBb')}</b></span>`;
+ sec.querySelector('.sttl').innerHTML=`${esc(sd0.pill)}<span>étape ${st.i+1} sur ${st.steps.length}</span>`;
+ sec.querySelector('.more h3').textContent=sd0.title;
+ sec.querySelector('.more .tag').textContent=st.rally?'':tagFor(sd0.k,c);
+ sec.querySelector('.more .txt').innerHTML=(st.rally?`<p>${fill(sd0.t,c)}</p>`:textFor(sd0.k,c))+zoneNote(sd0.k);
+ sec.querySelectorAll('.seg').forEach(b=>{const j=+b.dataset.i;b.classList.toggle('done',j<st.i);b.classList.toggle('cur',j===st.i);b.classList.remove('run');b.setAttribute('aria-current',j===st.i);});
+ const me=sec.querySelector('.mine'),fs=followState(c);
+ if(fs)me.innerHTML=`<strong>Pour toi, ${esc(nm(team.follow))}</strong><p>${meFor(sd0.k,c,fs)}</p>`;
+ else me.innerHTML=`<p>Dis-nous qui tu es pour voir ta consigne à chaque étape.</p><button class="btn" type="button" data-who-open>Choisir mon prénom</button>`;
+ me.hidden=!fs&&st.rally;
+ if(!fs&&(st.rally||!wide()))sec.querySelector('.more').open=true;
+ updHint();}
+function dimming(st,c){const sd0=st.steps[st.i],fs=followState(c),act=typeof sd0.act==='function'?sd0.act(c):'all',cls={};
+ for(const s of ON){let v='';if(s===fs)v='me';else if(act==='all'){if(fs)v='soft';}else if(!act.includes(s))v='dim';cls[s]=v;}
+ st.svg.querySelectorAll('.pn').forEach(g=>{const v=cls[g.dataset.s];g.classList.toggle('me',v==='me');g.classList.toggle('dim',v==='dim');g.classList.toggle('soft',v==='soft');g.querySelector('.nm').classList.toggle('sm',!!fs&&v!=='me');});
+ st.svg.querySelectorAll('.mvp').forEach(p=>{const v=cls[p.dataset.s];p.classList.toggle('dim',v==='dim');p.classList.toggle('soft',v==='soft');});}
+function show(st,i,animate){
+ st.i=i;hidePop(st);const c=ctxOf(st.r),sd0=st.steps[i],k=sd0.k,f=frameFor(k,c);
+ const from=sd0.from?frameFor(sd0.from,c):f,svg=st.svg;cancelAnimationFrame(st.raf);
+ svg.querySelector('.zl').style.display=k==='base'?'block':'none';
+ const zg=svg.querySelector('.zn');zg.classList.remove('on');zg.innerHTML='';st.sec.classList.toggle('isdef',!!ZB[k]);
+ svg.querySelector('.mv').innerHTML=ON.map(s=>arrow(from[s],f[s],KIND[s],1.2).replace('<g ',`<g data-s="${s}" `)).join('');
+ placeLabels(svg,f,names(c));
+ const opp=DOPP[k],segs=ballFor(k,c,f).map(x=>({...x,q:ctrl(x.a,x.b,x.h),d:550+150*Math.hypot(x.b[0]-x.a[0],x.b[1]-x.a[1])}));
+ svg.querySelector('.bx').innerHTML=(ATT[k]?`<circle class="tgt" cx="${T[0]}" cy="${T[1]}" r=".34"/>`:'')+(opp?oppSVG(opp[0]):'')+segs.map(()=>'<path class="bt"/>').join('')+(segs.length?'<circle class="bl" r=".17"/>':'');
+ const bl=svg.querySelector('.bl'),trails=[...svg.querySelectorAll('.bx .bt')];
+ const pDur=1300;let t=0;segs.filter(x=>x.ph===0).forEach(x=>{x.t=t;t+=x.d;});const t0=t;t=t0+pDur;segs.filter(x=>x.ph===1).forEach(x=>{x.t=t;t+=x.d;});const total=t;
+ const g={};svg.querySelectorAll('.pn').forEach(e=>g[e.dataset.s]=e);
+ const early=new Set(sd0.early?sd0.early(c):[]),tm={};for(const s of ON)tm[s]=early.has(s)&&t0>0?[0,t0]:[t0,pDur];
+ dimming(st,c);panel(st);
+ const lerp=(p,q,u)=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u];
+ const drawBall=tt=>{let last=null;segs.forEach((x,j)=>{const u=Math.max(0,Math.min(1,(tt-x.t)/x.d));
+   if(tt<x.t){trails[j].setAttribute('d','');return;}last={x,u};
+   if(u>=1){trails[j].classList.add('old');trails[j].setAttribute('d',`M${f2(x.a[0])} ${f2(x.a[1])}Q${f2(x.q[0])} ${f2(x.q[1])} ${f2(x.b[0])} ${f2(x.b[1])}`);return;}
+   trails[j].classList.remove('old');const a0=Math.max(0,u-.28),p0=bez(x.a,x.q,x.b,a0),pe=bez(x.a,x.q,x.b,u),w0=(1-a0)*(1-u),w1=(1-a0)*u+a0*(1-u),w2=a0*u;
+   const qc=[w0*x.a[0]+w1*x.q[0]+w2*x.b[0],w0*x.a[1]+w1*x.q[1]+w2*x.b[1]];
+   trails[j].setAttribute('d',`M${f2(p0[0])} ${f2(p0[1])}Q${f2(qc[0])} ${f2(qc[1])} ${f2(pe[0])} ${f2(pe[1])}`);});
+  if(!bl)return;if(!last){bl.style.opacity=0;return;}bl.style.opacity=1;const pe=bez(last.x.a,last.x.q,last.x.b,last.u);bl.setAttribute('cx',pe[0]);bl.setAttribute('cy',pe[1]);};
+ const end=()=>{for(const s of ON)setPos(g[s],f[s]);placeLabels(svg,f,names(c));drawBall(1e9);st.pos=f;drawZones(st);requestAnimationFrame(()=>zg.classList.add('on'));};
+ if(!animate||reduce){end();return;}
+ for(const s of ON)setPos(g[s],from[s]);placeLabels(svg,from,names(c));drawBall(0);
+ svg.querySelectorAll('.mv .mvp').forEach(m=>{const [a,d]=tm[m.dataset.s],l=m.querySelector('.al'),h=m.querySelector('.ah');
+  l.style.transition='none';l.style.strokeDashoffset=1;l.getBoundingClientRect();l.style.transition=`stroke-dashoffset ${d}ms ease-in-out ${a}ms`;l.style.strokeDashoffset=0;
+  h.style.transition='none';h.style.opacity=0;h.getBoundingClientRect();h.style.transition=`opacity .25s ${a+d*.85}ms`;h.style.opacity='';});
+ const tStart=performance.now(),ease=u=>u<.5?4*u*u*u:1-(-2*u+2)**3/2;
+ const tick=now=>{const tt=now-tStart,cp={};
+  for(const s of ON){const p=ease(Math.max(0,Math.min(1,(tt-tm[s][0])/tm[s][1])));cp[s]=[from[s][0]+(f[s][0]-from[s][0])*p,from[s][1]+(f[s][1]-from[s][1])*p];setPos(g[s],cp[s]);}
+  st.pos=cp;drawBall(tt);
+  if(tt<total)st.raf=requestAnimationFrame(tick);else end();};
+ st.raf=requestAnimationFrame(tick);}
+function readTime(st){const sec=st.sec;const txt=plain(sec.querySelector('.mine').innerHTML)+(sec.querySelector('.more').open?' '+plain(sec.querySelector('.more .txt').innerHTML):'');
+ return Math.max(5500,Math.min(10000,3600+txt.length*28));}
+function startAuto(st){stopAuto(st);if(st.i>=st.steps.length-1)show(st,0,false);const b=st.sec.querySelector('[data-a=play]');b.innerHTML=ICON_PAUSE;b.setAttribute('aria-label','Pause');
+ const arm=()=>{const d=readTime(st),seg=st.sec.querySelector('.seg.cur');if(seg){seg.style.setProperty('--d',d+'ms');seg.classList.add('run');}st.auto=setTimeout(go,d);};
+ const go=()=>{if(st.i>=st.steps.length-1){stopAuto(st);return;}show(st,st.i+1,true);arm();};arm();}
+function stopAuto(st){clearTimeout(st.auto);st.auto=0;const b=st.sec.querySelector('[data-a=play]');if(b){b.innerHTML=ICON_PLAY;b.setAttribute('aria-label','Lecture automatique');}st.sec.querySelectorAll('.seg.run').forEach(s=>s.classList.remove('run'));}
+
+/* ---------- Figures fixes ---------- */
+function staticFig(el,o){
+ const id='f'+(uid++);el.innerHTML=courtSVG(id,!!o.zones);
+ el.querySelector('.pl').innerHTML=o.items.map(it=>pionSVG(it.s,it.kind,it.abbr,it.out)).join('');
+ const f={},nms={};o.items.forEach(it=>{f[it.s]=[it.x,it.y];nms[it.s]=it.name||'';});
+ el.querySelectorAll('.pn').forEach(g=>{setPos(g,f[g.dataset.s]);const it=o.items.find(x=>x.s===g.dataset.s);if(it.dim)g.classList.add('dim');if(it.me)g.classList.add('me');});
+ placeLabels(el,f,nms);
+ el.querySelector('.mv').innerHTML=(o.arrows||[]).map(([a,b,k,eo,so])=>arrow(a,b,k,.3,eo===undefined?.56:eo,so===undefined?.56:so)).join('');
+ el.querySelector('.ex').innerHTML=o.extra||'';
+ el.querySelector('.bx').innerHTML=o.bx||'';}
+function itemsFrom(c,f,opt={}){return ON.map(s=>({s,kind:KIND[s],abbr:ABBR[s],out:s==='Sf',x:f[s][0],y:f[s][1],name:opt.noName?'':nm(c.role[s]),dim:opt.hi?!opt.hi.includes(s):false}));}
+function drawStatics(){
+ const c1=ctxOf(1),fb=frameFor('base',c1);
+ staticFig(document.getElementById('figHero'),{zones:true,items:itemsFrom(c1,fb),extra:`<path class="link" d="M${fb.Sb[0]-.4} ${fb.Sb[1]-.25}L${fb.Sf[0]+.45} ${fb.Sf[1]+.3}"/><text class="note" x="4.6" y="4.35">toujours opposés</text>`});
+ const c2=ctxOf(2),fp=frameFor('passe',c2);
+ staticFig(document.getElementById('figSys'),{items:itemsFrom(c2,fp,{hi:['Sf','OHf','MBf','Sb'],noName:true}),
+  arrows:[[fp.OHf,[0.9,0.55],'r',.12],[fp.MBf,[5.1,0.55],'c',.12],[fp.Sf,[8.2,0.55],'p',.12]],extra:`<text class="note" x="4.5" y="-.75">3 attaquants au filet</text>`});
+ const g=(s,kind,abbr,x,y,dim,out)=>({s,kind,abbr,x,y,dim,out,name:''});
+ staticFig(document.getElementById('fig51'),{items:[g('a','p','P',6.2,0.9),g('b','r','R4',0.6,3.6),g('c','c','C',4.9,2.9),g('d','r','R4',4.2,5.6,1),g('e','l','L',2.6,6.4,1),g('f','g','Pt',7.6,6.2,1)],
+  arrows:[[[0.6,3.6],[0.9,0.55],'r',.12],[[4.9,2.9],[5.1,0.55],'c',.12]],extra:`<text class="note" x="4.5" y="-.75">2 attaquants</text>`});
+ staticFig(document.getElementById('fig62'),{items:[g('a','p','P',6.2,0.9),g('b','r','R4',0.6,3.6),g('c','c','C',4.9,2.9),g('h','p','P',8.5,3.6,0,1),g('d','r','R4',4.2,5.6,1),g('e','l','L',2.6,6.4,1)],
+  arrows:[[[0.6,3.6],[0.9,0.55],'r',.12],[[4.9,2.9],[5.1,0.55],'c',.12],[[8.5,3.6],[8.2,0.55],'p',.12]],extra:`<text class="note" x="4.5" y="-.75">3 attaquants</text>`});
+ [['figA',1],['figB',2],['figC',3]].forEach(([id,r])=>{const c=ctxOf(r),f=frameFor('recep',c);
+  staticFig(document.getElementById(id),{items:itemsFrom(c,f),arrows:[[f.Sb,T,'p',.24,.5]],extra:`<circle cx="${T[0]}" cy="${T[1]}" r=".22" fill="none" class="s-p" stroke-width=".05" stroke-dasharray=".08 .08"/>`});});
+ const FREE={Sb:T.slice(),Sf:[8.3,3.4],MBf:[4.6,3.3],OHf:[0.9,3.4],L:[2.8,6.3],OHb:[6.3,6.4]};
+ staticFig(document.getElementById('figFree'),{items:itemsFrom(c2,FREE),arrows:ON.map(s=>[DEF.repl[s],FREE[s],KIND[s]]),extra:`<text class="note" x="4.5" y="-.75">« Balle facile ! »</text>`});
+ const P=r=>esc(nm(r));
+ document.getElementById('mirrorTxt').innerHTML=`Les rotations 4, 5 et 6 reprennent exactement les placements des rotations 1, 2 et 3 ; seuls les joueurs s'échangent : <b>${P('S1')}</b> et <b>${P('S2')}</b>, <b>${P('OH1')}</b> et <b>${P('OH2')}</b>, <b>${P('MB1')}</b> et <b>${P('MB2')}</b>. La flèche bleue montre la pénétration du passeur arrière.`;
+ const subs=r=>team.roster.filter(p=>p.p===r&&!Object.values(team.comp).includes(p.n)).map(p=>esc(p.n));
+ const list=a=>a.length?a.join(', '):'personne';
+ document.getElementById('whoChanges').innerHTML=`
+ <div class="card"><h3>Passeurs : ${P('S1')} et ${P('S2')}</h3><p>Derrière, vous passez, avec une pénétration à chaque réception. Devant, vous attaquez à droite et vous contrez.</p></div>
+ <div class="card"><h3>R4 et libéro</h3><p>La réception ne change pas : toujours la même cible. Il faut s'habituer à deux passeurs qui alternent toutes les trois rotations.</p></div>
+ <div class="card"><h3>Centraux : ${P('MB1')} et ${P('MB2')}</h3><p>Même rôle qu'en 5-1 : attaque rapide devant le passeur et contre au centre.</p></div>
+ <div class="card"><h3>Si tu jouais pointu</h3><p>En 6-2, l'attaque à droite revient au passeur avant. Selon ton profil, tu peux passer R4 (réception et aile gauche) ou passeur, et tu restes le premier remplaçant pour attaquer à droite. On en parle ensemble à l'entraînement.</p></div>`;}
+
+/* ---------- Quiz ---------- */
+const QK=['recep','recep','recep','passe','repl','defR','defL'],QPREV={recep:'base',passe:'recep',repl:'attG',defR:'repl',defL:'repl'};
+const Q={score:0,total:0};
+const qSvg=document.getElementById('qSvg'),qPanel=document.getElementById('qPanel');
+function newQ(){
+ if(!team.follow){document.getElementById('qAsk').textContent='Choisis d\'abord qui tu es.';
+  qSvg.innerHTML=courtSVG('fq',true);qPanel.innerHTML=`<div class="mine"><p>Le quiz te pose des questions sur ta place à toi.</p><button class="btn" type="button" data-who-open>Choisir mon prénom</button></div>`;
+  qPanel.querySelector('[data-who-open]').onclick=openWho;return;}
+ let c,s,k,n=0;do{k=QK[Math.floor(Math.random()*QK.length)];c=ctxOf(1+Math.floor(Math.random()*6));s=followState(c);n++;}while((s==='MBb'||!s)&&n<40);
+ if(s==='MBb'||!s)return;
+ const f=frameFor(k,c),st=frameFor(QPREV[k],c)[s];Object.assign(Q,{c,s,k,f,ans:f[s],user:st.slice(),done:false});
+ const step=STEPS.find(x=>x.k===k);
+ document.getElementById('qAsk').innerHTML=`Rotation ${c.r} · <b>${step.title}</b>. Place ton pion (${esc(nm(team.follow))}) là où tu dois être : fais-le glisser ou touche l'endroit, puis valide. Au clavier : flèches, puis Entrée.`;
+ const items=ON.map(x=>({s:x,kind:KIND[x],abbr:ABBR[x],out:x==='Sf',x:(x===s?st:f[x])[0],y:(x===s?st:f[x])[1],name:x===s?nm(c.role[x]):'',dim:x!==s,me:x===s}));
+ staticFig(qSvg,{items,bx:DOPP[k]?oppSVG(DOPP[k][0]):''});
+ qPanel.innerHTML=`<div class="mine"><strong>Ta mission</strong><p>${k==='recep'?'Où te places-tu au moment du service adverse ? Attention aux chevauchements.':k==='passe'?'Où vas-tu juste après la réception ?':k==='repl'?'Notre attaque vient de passer le filet : où te replaces-tu ?':'L\'adversaire attaque : où dois-tu être ?'}</p></div><div class="sbrow" style="grid-template-columns:1fr auto"><button class="btn dark" type="button" id="qOk">Valider ma place</button><button class="btn" type="button" id="qSkip">Passer</button></div>`;
+ document.getElementById('qOk').onclick=checkQ;document.getElementById('qSkip').onclick=newQ;}
+function svgPt(e){const p=qSvg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=qSvg.getScreenCTM();return m?p.matrixTransform(m.inverse()):p;}
+let qDrag=false,qDown=null;
+function qMove(x,y){Q.user=[Math.max(-.6,Math.min(9.6,x)),Math.max(.15,Math.min(9.6,y))];const g=qSvg.querySelector(`.pn[data-s="${Q.s}"]`);if(g)setPos(g,Q.user);}
+qSvg.addEventListener('pointerdown',e=>{if(!Q.s||Q.done)return;const g=e.target.closest('.pn');const pt=svgPt(e);qDown={x:pt.x,y:pt.y};
+ if((g&&g.dataset.s===Q.s)||Math.hypot(pt.x-Q.user[0],pt.y-Q.user[1])<1){qDrag=true;qSvg.setPointerCapture(e.pointerId);}});
+qSvg.addEventListener('pointermove',e=>{if(!qDrag)return;const pt=svgPt(e);qMove(pt.x,pt.y);});
+qSvg.addEventListener('pointerup',e=>{if(!qDrag&&qDown&&Q.s&&!Q.done){const pt=svgPt(e);if(Math.hypot(pt.x-qDown.x,pt.y-qDown.y)<.4)qMove(pt.x,pt.y);}qDrag=false;qDown=null;});
+qSvg.addEventListener('keydown',e=>{if(!Q.s||Q.done)return;const st=e.shiftKey?.5:.25,m={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];
+ if(m){e.preventDefault();e.stopPropagation();qMove(Q.user[0]+m[0],Q.user[1]+m[1]);}
+ else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();checkQ();}});
+function overlapIssues(c,s,pos,f){const at={},who={};for(const x of ON){const z=c.zone[x];at[z]=x===s?pos:f[x];who[z]=x;}
+ const out=[],zs=c.zone[s],nmz=z=>esc(nm(c.role[who[z]]));
+ [[4,5],[3,6],[2,1]].forEach(([a,b])=>{if((a===zs||b===zs)&&!(at[a][1]<at[b][1]))out.push(`${nmz(a)} doit être plus près du filet que ${nmz(b)}.`);});
+ [[4,3],[3,2],[5,6],[6,1]].forEach(([a,b])=>{if((a===zs||b===zs)&&!(at[a][0]<at[b][0]))out.push(`${nmz(a)} doit être à gauche de ${nmz(b)}.`);});
+ return out;}
+function checkQ(){if(Q.done)return;Q.done=true;const d=Math.hypot(Q.user[0]-Q.ans[0],Q.user[1]-Q.ans[1]);
+ const iss=Q.k==='recep'?overlapIssues(Q.c,Q.s,Q.user,Q.f):[];
+ const ok=d<=1.0&&!iss.length,mid=!ok&&d<=1.8&&!iss.length;Q.total++;if(ok)Q.score++;
+ document.getElementById('qScore').textContent=`${Q.score} sur ${Q.total}`;
+ qSvg.querySelector('.ex').innerHTML=`<circle class="ghost" cx="${Q.ans[0]}" cy="${Q.ans[1]}" r=".5"/>${arrow(Q.user,Q.ans,'y',.5,.6)}<text class="note" x="${Q.ans[0]}" y="${Q.ans[1]+1.05}">ta place</text>`;
+ qPanel.innerHTML=`<div class="qres"><div class="verdict ${ok?'ok':mid?'mid':'ko'}">${ok?'Bien placé !':mid?'Presque…':'Pas tout à fait'}</div>
+  <p style="margin:0">Tu étais à ${d.toFixed(1).replace('.',',')} m de ta place.</p>${iss.map(x=>`<p class="qwarn">Faute de position : ${x}</p>`).join('')}
+  <div class="mine"><strong>La consigne</strong><p>${meFor(Q.k,Q.c,Q.s)}</p></div>
+  <div class="sbrow" style="grid-template-columns:1fr"><button class="btn dark" type="button" id="qNext">Question suivante</button></div></div>`;
+ document.getElementById('qNext').onclick=newQ;}
+
+
+/* ---------- Binômes passeur-attaquant ---------- */
+function renderPairs(){
+ const rows=[1,2,3,4,5,6].map(r=>{const c=ctxOf(r);return {r,S:c.role.Sb,OH:c.role.OHf,left:c.type!=='A',MB:c.role.MBf};});
+ const info={};
+ for(const S of ['S1','S2']){const rs=rows.filter(x=>x.S===S);
+  const ohL=rs.filter(x=>x.left),ohX=rs.filter(x=>!x.left);
+  const cnt={};rs.forEach(x=>cnt[x.MB]=(cnt[x.MB]||0)+1);const mb=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+  info[S]={rs,oh:ohL[0]&&ohL[0].OH,ohR:ohL.map(x=>x.r),ohX,mb,mbR:rs.filter(x=>x.MB===mb).map(x=>x.r),mbX:rs.filter(x=>x.MB!==mb)};}
+ const E=r=>esc(nm(r)),me=r=>team.follow===r?' me':'',R=a=>'rot. '+a.join(' et ');
+ document.getElementById('pairLead').innerHTML=`Le passeur arrière fait toujours la passe : <b>${E('S1')}</b> en rotations 1, 2 et 3, <b>${E('S2')}</b> en rotations 4, 5 et 6. Chacun a donc un R4 et un central avec qui il joue le plus souvent.`;
+ document.getElementById('pairRows').innerHTML=rows.map(x=>{const I=info[x.S];const ohMain=x.OH===I.oh&&x.left,mbMain=x.MB===I.mb;
+  return `<tr class="${x.r===3?'gap':''}"><td><a href="#r${x.r}" data-go2="r${x.r}" aria-label="Ouvrir la rotation ${x.r}">${x.r}</a></td><td><span class="cell set${me(x.S)}">${E(x.S)}</span></td>
+  <td><span class="cell ${ohMain?'oh':'x'}${me(x.OH)}">${E(x.OH)}<small>${x.left?'aile gauche':'attaque à droite'}</small></span></td>
+  <td><span class="cell ${mbMain?'mb':'x'}${me(x.MB)}">${E(x.MB)}</span></td></tr>`;}).join('');
+ document.getElementById('pairCards').innerHTML=['S1','S2'].map(S=>{const I=info[S];
+  const cross=[...I.ohX.map(x=>`${E(x.OH)} attaque à droite en rot. ${x.r}`),...I.mbX.map(x=>`${E(x.MB)} au centre en rot. ${x.r}`)];
+  return `<div class="card"><h3>Binôme ${/^[aeiouyhéèêAEIOUYHÉÈÊ]/.test(nm(S))?'d\u2019':'de '}${E(S)}</h3><ul><li><b>${E(I.oh)}</b> à l'aile gauche en ${R(I.ohR)}.</li><li><b>${E(I.mb)}</b> en tempo 1 en ${R(I.mbR)}.</li>${cross.length?`<li class="mut">Croisés : ${cross.join(', ')}.</li>`:''}</ul></div>`;}).join('')+
+  `<div class="card"><h3>À l'entraînement</h3><p>Faites travailler chaque passeur avec son binôme : passes d'aile gauche ${E('S1')}–${E(info.S1.oh)} et ${E('S2')}–${E(info.S2.oh)}, tempo 1 ${E('S1')}–${E(info.S1.mb)} et ${E('S2')}–${E(info.S2.mb)}. Les rotations croisées viennent ensuite.</p><p class="mut" style="margin-top:8px;font-size:15px">Ces binômes viennent de l'ordre de rotation. Pour les changer, inverse R4 n°1 et R4 n°2 (ou Central 1 et 2) dans Équipe.</p></div>`;
+ document.querySelectorAll('[data-go2]').forEach(a=>a.onclick=e=>{e.preventDefault();goSlide(slides.findIndex(x=>x.id===a.dataset.go2),false);});}
+
+/* ---------- Navigation ---------- */
+const deck=document.getElementById('deck'),slides=[...deck.querySelectorAll('.slide:not([hidden])')];
+let cur=0;
+slides.forEach(s=>{if(s.dataset.anim){s._st=buildAnim(s);}});
+function goSlide(i,smooth=true){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:smooth&&!reduce?'smooth':'auto'});setCur(i);}
+function setCur(i){
+ if(i===cur&&slides[i]._init)return;
+ anims.forEach(st=>{if(st.sec!==slides[i]){stopAuto(st);hidePop(st);}});
+ cur=i;const s=slides[i];const first=!s._init;s._init=true;
+ if(s._st&&s._st.i<0)show(s._st,0,false);
+ if(s.id==='quiz'&&first)newQ();
+ document.getElementById('tocN').textContent=`${i+1}/${slides.length}`;document.getElementById('tocT').textContent=s.dataset.title;
+ try{history.replaceState(null,'','#'+s.id);}catch(e){}
+ gcHit({path:location.pathname+'#'+s.id,title:s.dataset.title});
+ if(team.follow)gcHit({path:'vu-'+nm(team.follow)+'-'+s.id,title:nm(team.follow)+' · '+s.dataset.title,event:true});
+ updHint();}
+let sct=0;deck.addEventListener('scroll',()=>{clearTimeout(sct);sct=setTimeout(()=>setCur(Math.round(deck.scrollLeft/deck.clientWidth)),60);},{passive:true});
+addEventListener('resize',()=>{deck.scrollTo({left:cur*deck.clientWidth});updHint();});
+function updHint(){const sh=document.getElementById('sh'),bot=document.querySelector('.bot'),s=slides[cur];if(!sh||!s)return;
+ sh.style.bottom=bot.offsetHeight+'px';sh.hidden=!(s.scrollHeight-s.clientHeight-s.scrollTop>40);}
+slides.forEach(s=>s.addEventListener('scroll',()=>{if(s===slides[cur])updHint();},{passive:true}));
+document.getElementById('shBtn').onclick=()=>{const s=slides[cur];s.scrollBy({top:s.clientHeight*.7,behavior:reduce?'auto':'smooth'});};
+document.getElementById('prevS').onclick=()=>goSlide(cur-1);
+document.getElementById('nextS').onclick=()=>goSlide(cur+1);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goSlide(slides.findIndex(s=>s.id===b.dataset.go)));
+function next(){const st=slides[cur]._st;if(st&&st.i<st.steps.length-1){stopAuto(st);show(st,st.i+1,true);}else goSlide(cur+1);}
+function prev(){const st=slides[cur]._st;if(st&&st.i>0){stopAuto(st);show(st,st.i-1,true);}else goSlide(cur-1);}
+addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(e.target.closest&&e.target.closest('#qSvg'))return;const t=e.target.tagName;if(t==='SELECT'||t==='INPUT')return;
+ if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&t!=='BUTTON')){e.preventDefault();next();}
+ if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}});
+
+/* Sommaire */
+const tocDlg=document.getElementById('tocDlg');
+document.getElementById('tocBtn').onclick=()=>{
+ document.getElementById('tocR').innerHTML=`<span class="rgl">Rotations</span>`+[1,2,3,4,5,6].map(i=>`<button class="btn" type="button" data-t="r${i}" aria-label="Rotation ${i}">${i}</button>`).join('');
+ document.getElementById('tocList').innerHTML=slides.map((s,i)=>`<li><button type="button" data-t="${s.id}" aria-current="${i===cur}"><span class="n">${i+1}</span><b>${esc(s.dataset.title)}</b><small>${esc(s.dataset.desc||'')}</small></button></li>`).join('');
+ tocDlg.showModal();};
+tocDlg.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tocDlg.close();goSlide(slides.findIndex(s=>s.id===b.dataset.t),false);});
+
+/* Qui es-tu ? */
+const whoDlg=document.getElementById('whoDlg');
+const POSTE_ROLES={Passeur:['S1','S2'],R4:['OH1','OH2'],Central:['MB1','MB2'],'Libéro':['L']};
+const GLAB={Passeur:'Passeurs',R4:'Réceptionneurs-attaquants (R4)',Central:'Centraux','Libéro':'Libéros'};
+const roleOfName=n=>ALL.find(r=>team.comp[r]===n);
+function openWho(){const me=team.follow?team.comp[team.follow]:'';
+ document.getElementById('whoGrid').innerHTML=POSTES.map(p=>{const ps=team.roster.filter(x=>x.p===p);if(!ps.length)return '';
+  return `<h3 class="pg">${GLAB[p]}</h3>`+ps.map(x=>{const r=roleOfName(x.n);return `<button class="btn${r?'':' sub'}" type="button" data-pn="${esc(x.n)}" aria-pressed="${!!me&&me===x.n}">${esc(x.n)}<small>${r?RL[r]:'remplaçant'}</small></button>`;}).join('');}).join('');
+ if(!whoDlg.open)whoDlg.showModal();}
+function askReplace(name,all){const p=(team.roster.find(x=>x.n===name)||{}).p;const roles=all||!POSTE_ROLES[p]?ALL:POSTE_ROLES[p];
+ document.getElementById('whoGrid').innerHTML=`<p class="ask"><b>${esc(name)}</b>, qui remplaces-tu ?</p>`+roles.map(r=>`<button class="btn" type="button" data-rep="${r}" data-n="${esc(name)}">${esc(nm(r))}<small>${RL[r]}</small></button>`).join('')+
+  (roles===ALL?'':`<button class="btn sub" type="button" data-other="${esc(name)}">Un autre poste<small>voir les 7 places</small></button>`)+`<button class="btn sub" type="button" data-back>‹ Retour<small>liste des joueurs</small></button>`;}
+whoDlg.addEventListener('click',e=>{
+ const pn=e.target.closest('[data-pn]');if(pn){const r=roleOfName(pn.dataset.pn);if(r){setFollow(r);whoDlg.close();}else askReplace(pn.dataset.pn);return;}
+ const rp=e.target.closest('[data-rep]');if(rp){team.comp[rp.dataset.rep]=rp.dataset.n;setFollow(rp.dataset.rep);whoDlg.close();return;}
+ const ot=e.target.closest('[data-other]');if(ot){askReplace(ot.dataset.other,true);return;}
+ if(e.target.closest('[data-back]')){openWho();return;}
+ const b=e.target.closest('[data-who]');if(b){setFollow(b.dataset.who);whoDlg.close();}});
+document.getElementById('whoBtn').onclick=openWho;
+document.getElementById('ctaWho').onclick=openWho;
+whoDlg.addEventListener('close',()=>{try{localStorage.setItem('v62c-seen','1')}catch(e){}});
+function setFollow(r){team.follow=r;save();refreshAll();if(r)gcHit({path:'joueur-'+nm(r),title:'Prénom choisi : '+nm(r),event:true});const s=slides[cur];if(s.id==='quiz')newQ();}
+
+/* Équipe */
+const teamDlg=document.getElementById('teamDlg');let slot='S1';
+const R1Z={4:'S2',3:'MB1',2:'OH1',5:'OH2',6:'MB2',1:'S1'};
+function renderTeam(){
+ const sl=r=>`<button type="button" class="slot" data-slot="${r}" aria-pressed="${slot===r}"><small>${RL[r]} · zone ${Object.keys(R1Z).find(z=>R1Z[z]===r)||''}</small><span>${esc(nm(r))}</span></button>`;
+ document.getElementById('miniCourt').innerHTML=`<div class="lab">filet</div><div class="row3">${[4,3,2].map(z=>sl(R1Z[z])).join('')}</div><div class="row3">${[5,6,1].map(z=>sl(R1Z[z])).join('')}</div>
+  <button type="button" class="slot lib" data-slot="L" aria-pressed="${slot==='L'}"><small>Libéro, remplace le central arrière</small><span>${esc(nm('L'))}</span></button>`;
+ const used=Object.values(team.comp);
+ document.getElementById('names').innerHTML=`<p class="mut" style="font-size:14px">Choisis le joueur pour la case <b>${RL[slot]}</b> :</p>`+POSTES.map(p=>{const ps=team.roster.filter(x=>x.p===p);return ps.length?`<div class="g"><span>${{Passeur:'Passeurs',R4:'R4',Central:'Centraux','Libéro':'Libéros'}[p]}</span>${ps.map(x=>`<button class="btn${used.includes(x.n)?' used':''}" type="button" data-name="${esc(x.n)}">${esc(x.n)}</button>`).join('')}</div>`:'';}).join('');
+ document.getElementById('roster').innerHTML=team.roster.map((p,i)=>`<div class="rrow"><span>${esc(p.n)}</span><select id="p-${i}" data-i="${i}" aria-label="Poste de ${esc(p.n)}">${POSTES.map(x=>`<option${x===p.p?' selected':''}>${x}</option>`).join('')}</select><button type="button" class="x" data-del="${i}" aria-label="Retirer ${esc(p.n)}">×</button></div>`).join('');}
+document.getElementById('teamBtn').onclick=()=>{renderTeam();teamDlg.showModal();};
+teamDlg.addEventListener('click',e=>{
+ const s=e.target.closest('[data-slot]');if(s){slot=s.dataset.slot;renderTeam();return;}
+ const n=e.target.closest('[data-name]');if(n){const name=n.dataset.name,prevR=Object.keys(team.comp).find(r=>team.comp[r]===name);
+  if(prevR&&prevR!==slot){team.comp[prevR]=team.comp[slot];}team.comp[slot]=name;
+  const i=ALL.indexOf(slot);slot=ALL[(i+1)%ALL.length];save();renderTeam();refreshAll();return;}
+ const d=e.target.closest('[data-del]');if(d){const p=team.roster[+d.dataset.del];team.roster.splice(+d.dataset.del,1);for(const r in team.comp)if(team.comp[r]===p.n)team.comp[r]='';save();renderTeam();refreshAll();}});
+teamDlg.addEventListener('change',e=>{const t=e.target;if(t.dataset.i){team.roster[+t.dataset.i].p=t.value;save();renderTeam();}});
+const addP=()=>{const i=document.getElementById('newName');const n=i.value.trim();if(!n||team.roster.some(p=>p.n===n))return;team.roster.push({n,p:'R4'});i.value='';save();renderTeam();refreshAll();};
+document.getElementById('addBtn').onclick=addP;
+document.getElementById('newName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addP();}});
+document.getElementById('resetBtn').onclick=()=>{const f=team.follow;team=fresh();team.follow=f;save();renderTeam();refreshAll();};
+
+function refreshAll(){
+ drawStatics();renderPairs();
+ const wb=document.getElementById('whoBtn');wb.innerHTML=team.follow?`<em>Tu es :</em> <span id="whoName">${esc(nm(team.follow))}</span>`:'<span id="whoName">Qui es-tu ?</span>';
+ document.getElementById('ctaWho').textContent=team.follow?`Tu es ${nm(team.follow)} · changer`:'Choisir mon prénom';
+ const mod=ALL.some(r=>team.comp[r]!==DEF_COMP[r])||team.roster.length!==DEF_ROSTER.length||team.roster.some((p,i)=>p.n!==DEF_ROSTER[i][0]||p.p!==DEF_ROSTER[i][1]);
+ const tb=document.getElementById('teamBtn');tb.innerHTML='Équipe'+(mod?'<span class="mod">modifiée</span>':'');tb.setAttribute('aria-label',mod?'Équipe : compo modifiée sur cet appareil':'Équipe');
+ document.querySelectorAll('[data-leg]').forEach(e=>e.innerHTML=LEGEND);
+ updHint();
+ anims.forEach(st=>{if(st.i>=0){const c=ctxOf(st.r);placeLabels(st.svg,st.pos||frameFor(st.steps[st.i].k,c),names(c));dimming(st,c);panel(st);drawZones(st);}});}
+
+/* Vérification des chevauchements (console) */
+window.check62=()=>{const out=[];for(let r=1;r<=6;r++){const c=ctxOf(r);for(const s of ON){const iss=overlapIssues(c,s,RECEP[c.type][s],RECEP[c.type]);if(iss.length)out.push('R'+r+' '+s+' '+iss.join(' '));}}
+ return out.length?out:'OK : les 6 placements de réception respectent les chevauchements';};
+
+if(window.GC_CODE)document.querySelectorAll('.gcn').forEach(e=>e.hidden=false);
+refreshAll();
+if(team.follow)gcHit({path:'visite-'+nm(team.follow),title:'Visite de '+nm(team.follow),event:true});
+const start=Math.max(0,slides.findIndex(s=>'#'+s.id===location.hash));
+requestAnimationFrame(()=>{deck.scrollTo({left:start*deck.clientWidth});setCur(start);if(!seen&&!team.follow)openWho();});
+addEventListener('hashchange',()=>{const i=slides.findIndex(s=>'#'+s.id===location.hash);if(i>=0&&i!==cur)goSlide(i,false);});
+}
+</script>
+</body>
+</html>
