@@ -502,7 +502,6 @@ details.eff summary{font-family:var(--hand2);font-size:20px;cursor:pointer;min-h
 <dialog id="whoDlg" aria-labelledby="whoT">
   <form method="dialog" class="dlg">
     <h2 id="whoT">Qui es-tu ?</h2>
-    <p class="mut gcn" hidden style="font-size:14px">Les visites, les pages vues et le prénom choisi sont comptés pour que le coach voie qui a révisé.</p>
     <p class="mut">Choisis ton prénom : ton pion ressortira sur tous les schémas et tes consignes s'afficheront à chaque étape. Remplaçant ? On te demandera qui tu remplaces, et ton prénom prendra sa place sur tes schémas (sur ton appareil seulement).</p>
     <div class="pickgrid" id="whoGrid"></div>
     <div class="dlgbar"><button class="btn" type="button" data-who="">Je regarde juste</button><button class="btn dark" value="close">Fermer</button></div>
@@ -1099,7 +1098,6 @@ function refreshAll(){
 window.check62=()=>{const out=[];for(let r=1;r<=6;r++){const c=ctxOf(r);for(const s of ON){const iss=overlapIssues(c,s,RECEP[c.type][s],RECEP[c.type]);if(iss.length)out.push('R'+r+' '+s+' '+iss.join(' '));}}
  return out.length?out:'OK : les 6 placements de réception respectent les chevauchements';};
 
-if(window.STATS_URL)document.querySelectorAll('.gcn').forEach(e=>e.hidden=false);
 refreshAll();
 if(team.follow)gcHit({path:'/visite/'+nm(team.follow),title:'Visite de '+nm(team.follow)});
 const start=Math.max(0,slides.findIndex(s=>'#'+s.id===location.hash));
